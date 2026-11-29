@@ -3,10 +3,12 @@
   "installCommand": "npx --yes pnpm@12.3.4 install --frozen-lockfile",
   "build": {
     "env": {
-      "SKIP_DB_CHECK": "1"
+      "SKIP_DB_CHECK": "1",
+      "DATABASE_URL": "postgresql://postgres:password@localhost:5432/umami"
     }
   },
   "env": {
-    "SKIP_DB_CHECK": "1"
+    "SKIP_DB_CHECK": "1",
+    "DATABASE_URL": "postgresql://postgres:password@localhost:5432/umami"
   }
 }
