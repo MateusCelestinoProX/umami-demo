@@ -1,115 +1,143 @@
-# Umami Analytics // Portfolio Demo Edition
-### 🚀 Enterprise Web Telemetry, Privacy-First Architecture & Liquid Glass Experience
+<p align="center">
+  <img src="https://content.umami.is/website/images/umami-logo.png" alt="Umami Logo" width="100">
+</p>
 
-[![Vercel Deployment](https://img.shields.io/badge/Deploy-Vercel-black?style=for-the-badge&logo=vercel)](https://umami-demo-omega.vercel.app)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](LICENSE)
-[![Engine: WebGL Shaders](https://img.shields.io/badge/Engine-34_WebGL_Shaders-emerald?style=for-the-badge&logo=webgl)](https://webgl.org)
-[![Architect: Mateus Celestino](https://img.shields.io/badge/Architect-Mateus_Celestino-purple?style=for-the-badge&logo=github)](https://github.com/MateusCelestinoProX)
+<h1 align="center">Umami</h1>
 
-Uma suíte demonstrativa e interativa de análise de tráfego web, telemetria de alta frequência e privacidade de ponta a ponta, encapsulada em um **Design System proprietário VisionOS / Liquid Glass** com aceleração gráfica WebGL em tempo real.
+<p align="center">
+  <i>Umami is a privacy-first analytics platform. Traffic, campaigns, behavior, conversions, and revenue in one place — no cookies, no surveillance, self-hosted or in the cloud.</i>
+</p>
 
----
-
-## 🌟 Destaques do Projeto
-
-- **Cinematic Boot & Staggered Reveal:** Sequência de inicialização suave com checklist de subsistemas e transição em cascata para os cards e painéis analíticos.
-- **Client-Side Live Simulation Engine:** Motor autônomo de telemetria hiper-realista que simula flutuações de visitantes ao vivo, streaming contínuo de acessos globais e recálculo dinâmico de séries temporais.
-- **Glassmorphism de Alta Precisão:** Estética translúcida de vidro neutro com suporte a 34 shaders WebGL em GPU (Strands Luminosos, Plasma Wave, Side Rays, Soft Aurora, Ferrofluid, Volumetric Beams, etc.).
-- **Multi-Tenant Website Switcher:** Alternância instantânea entre múltiplas plataformas simuladas (*Nexus AI Platform*, *MCP Liquid Glass OS*, *Quantum Commerce Engine*), com re-renderização de métricas e gráficos.
-- **Zero-Exposure & Privacy-Preserved:** Ambiente blindado e sanitizado com substituição total de dados proprietários por instâncias demonstrativas de alto impacto para portfólio.
-- **Zero Dependência Externa:** 100% autocontido no navegador do cliente, sem atrito de bancos de dados ou risco de falhas de conexão durante apresentações para recrutadores e clientes.
+<p align="center">
+  <a href="https://github.com/umami-software/umami/releases"><img src="https://img.shields.io/github/release/umami-software/umami.svg" alt="GitHub Release" /></a>
+  <a href="https://github.com/umami-software/umami/blob/master/LICENSE"><img src="https://img.shields.io/github/license/umami-software/umami.svg" alt="MIT License" /></a>
+  <a href="https://github.com/umami-software/umami/actions"><img src="https://img.shields.io/github/actions/workflow/status/umami-software/umami/ci.yml" alt="Build Status" /></a>
+  <a href="https://cloud.umami.is/share/LGazGOecbDtaIwDr/umami.is" style="text-decoration: none;"><img src="https://img.shields.io/badge/Try%20Demo%20Now-Click%20Here-brightgreen" alt="Umami Demo" /></a>
+</p>
 
 ---
 
-## 🏗️ Arquitetura do Sistema
+## 🚀 Getting Started
 
-```mermaid
-flowchart TD
-    Client["🌐 Client Browser (Desktop / Mobile / Tablet)"]
-    
-    subgraph UI ["Camada de Apresentação Liquid Glass"]
-      Intro["🎬 Cinematic Intro & Staggered Reveal"]
-      Shader["🎨 34 WebGL GPU Shaders Engine"]
-      HUD["📊 Header & Quick Telemetry HUD"]
-      Chart["📈 Interactive Bezier Canvas Chart"]
-      Breakdown["📋 Categorias: Páginas, Origens, SO, Dispositivos, Países"]
-    end
-
-    subgraph Engine ["Simulation & Telemetry Core"]
-      Sim["⚡ UmamiDemoSimulationEngine"]
-      Live["🟢 Real-time Visitor Fluctuation Loop"]
-      Stream["🛰️ Global Access Event Streamer"]
-    end
-
-    subgraph Data ["Data Layer Sanitizada"]
-      Sites["🏢 Multi-Website Registry"]
-      Series["🕒 Time-Series Generator (Diurnal Cycle)"]
-      Events["⚡ Custom Events & Conversions"]
-    end
-
-    Client --> UI
-    UI --> Engine
-    Engine --> Data
-```
+A detailed getting started guide can be found at [umami.is/docs](https://umami.is/docs/).
 
 ---
 
-## 🕹️ Funcionalidades Demonstradas
+## 🛠 Installing from Source
 
-1. **Visão Geral e Métricas Principais (Hero Cards):**
-   - Visualizações de Páginas com sparklines dinâmicos.
-   - Visitantes Únicos, Sessões, Taxa de Rejeição e Duração Média da Visita.
-   - Filtros de período temporal: *Hoje*, *24h*, *7 Dias*, *30 Dias*, *90 Dias*, *1 Ano*.
+### Requirements
 
-2. **Gráfico Interativo de Tráfego:**
-   - Curvas Bezier suaves sobrepostas com gradientes translúcidos.
-   - Amostragem em alta resolução com ferramenta de tooltip sob demanda no cursor.
+- A server with Node.js version 18.18+.
+- A PostgreSQL database version v12.14+.
 
-3. **Breakdown Analítico Completo:**
-   - **Páginas:** URLs mais acessadas, páginas de entrada e páginas de saída com barra proporcional de preenchimento.
-   - **Origens / Referrers:** Mecanismos de busca, mídias sociais, campanhas UTM e tráfego direto.
-   - **Plataformas & Hardware:** Navegadores (Chrome, Safari, Firefox...), Sistemas Operacionais (macOS, Linux, Windows, iOS, Android) e Dispositivos.
-   - **Geolocalização Global:** Distribuição geográfica internacional com bandeiras em alta fidelidade.
-   - **Eventos Personalizados:** Monitoramento de taxas de conversão (`checkout_subscription`, `api_token_created`, etc.).
-
-4. **Atividade em Tempo Real:**
-   - Radar global de conexões ativas.
-   - Feed contínuo de eventos inseridos em streaming a cada 3 segundos com animações suaves de transição.
-
----
-
-## 🚀 Execução Local Rápida
-
-Como a demo é 100% autocontida e client-side, execute com qualquer servidor HTTP:
+### Get the source code and install packages
 
 ```bash
-# Clone o repositório
-git clone https://github.com/MateusCelestinoProX/umami-demo.git
-cd umami-demo
-
-# Usando Python
-python3 -m http.server 3000
-
-# Ou usando Node / npx serve
-npx serve .
+git clone https://github.com/umami-software/umami.git
+cd umami
+pnpm install
 ```
 
-Acesse: `http://localhost:3000`
+### Configure Umami
 
----
-
-## ☁️ Deploy Imediato na Vercel
-
-O projeto possui configuração nativa em `vercel.json` com políticas de segurança HTTP e cache otimizado:
+Create an `.env` file with the following:
 
 ```bash
-vercel --prod
+DATABASE_URL=connection-url
+```
+
+Optional: set `API_URL` to change the base URL used by internal UI API calls.
+Relative paths are served under `BASE_PATH`; absolute URLs are proxied through the local `/api` route.
+For example, `API_URL=/internal-api` or `API_URL=https://api.example.com/api`.
+
+Optional: set `TWO_FACTOR_ENCRYPTION_KEY` to a 64-character hex string to enable two-factor
+authentication. Generate one with `openssl rand -hex 32`. Two-factor authentication is unavailable
+and cannot be required until this key is set.
+
+MCP is disabled by default. Set `MCP_ENABLED=1` to enable the `/mcp` endpoint, then
+authenticate with an API key generated under Settings → API keys.
+
+The connection URL format:
+
+```bash
+postgresql://username:mypassword@localhost:5432/mydb
+```
+
+### Build the Application
+
+```bash
+pnpm run build
+```
+
+The build step will create tables in your database if you are installing for the first time. It will also create a login user with username **admin** and password **umami**.
+
+### Start the Application
+
+```bash
+pnpm run start
+```
+
+By default, this will launch the application on `http://localhost:3000`. You will need to either [proxy](https://docs.nginx.com/nginx/admin-guide/web-server/reverse-proxy/) requests from your web server or change the [port](https://nextjs.org/docs/api-reference/cli#production) to serve the application directly.
+
+---
+
+## 🐳 Installing with Docker
+
+Umami provides Docker images as well as a Docker compose file for easy deployment.
+
+Docker image:
+
+```bash
+docker pull docker.umami.is/umami-software/umami:latest
+```
+
+Docker compose (Runs Umami with a PostgreSQL database):
+
+```bash
+docker compose up -d
 ```
 
 ---
 
-## 👤 Autor & Engenharia
+## 🔄 Getting Updates
 
-Desenvolvido por **Mateus Celestino**  
-GitHub: [@MateusCelestinoProX](https://github.com/MateusCelestinoProX)  
-Email: [202405039459@alunos.estacio.br](mailto:202405039459@alunos.estacio.br)
+To get the latest features, simply do a pull, install any new dependencies, and rebuild:
+
+```bash
+git pull
+pnpm install
+pnpm build
+```
+
+To update the Docker image, simply pull the new images and rebuild:
+
+```bash
+docker compose pull
+docker compose up --force-recreate -d
+```
+
+---
+
+## 🛟 Support
+
+<p align="center">
+  <a href="https://github.com/umami-software/umami"><img src="https://img.shields.io/badge/GitHub--blue?style=social&logo=github" alt="GitHub" /></a>
+  <a href="https://twitter.com/umami_software"><img src="https://img.shields.io/badge/Twitter--blue?style=social&logo=twitter" alt="Twitter" /></a>
+  <a href="https://linkedin.com/company/umami-software"><img src="https://img.shields.io/badge/LinkedIn--blue?style=social&logo=linkedin" alt="LinkedIn" /></a>
+  <a href="https://umami.is/discord"><img src="https://img.shields.io/badge/Discord--blue?style=social&logo=discord" alt="Discord" /></a>
+</p>
+
+[release-shield]: https://img.shields.io/github/release/umami-software/umami.svg
+[releases-url]: https://github.com/umami-software/umami/releases
+[license-shield]: https://img.shields.io/github/license/umami-software/umami.svg
+[license-url]: https://github.com/umami-software/umami/blob/master/LICENSE
+[build-shield]: https://img.shields.io/github/actions/workflow/status/umami-software/umami/ci.yml
+[build-url]: https://github.com/umami-software/umami/actions
+[github-shield]: https://img.shields.io/badge/GitHub--blue?style=social&logo=github
+[github-url]: https://github.com/umami-software/umami
+[twitter-shield]: https://img.shields.io/badge/Twitter--blue?style=social&logo=twitter
+[twitter-url]: https://twitter.com/umami_software
+[linkedin-shield]: https://img.shields.io/badge/LinkedIn--blue?style=social&logo=linkedin
+[linkedin-url]: https://linkedin.com/company/umami-software
+[discord-shield]: https://img.shields.io/badge/Discord--blue?style=social&logo=discord
+[discord-url]: https://discord.com/invite/4dz4zcXYrQ
