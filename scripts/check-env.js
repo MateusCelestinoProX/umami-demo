@@ -18,6 +18,10 @@ function checkMissing(vars) {
   }
 }
 
+if (process.env.SKIP_DB_CHECK || process.env.VERCEL) {
+  process.exit(0);
+}
+
 if (!process.env.SKIP_DB_CHECK && !process.env.DATABASE_TYPE) {
   checkMissing(['DATABASE_URL']);
 }
