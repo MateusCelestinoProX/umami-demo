@@ -71,7 +71,7 @@ async function getTeamUserIds(teamId: string) {
     select: { userId: true },
   });
 
-  return new Set(teamUsers.map(({ userId }) => userId));
+  return new Set(teamUsers.map(({ userId }) => userId).filter((id): id is string => id !== null));
 }
 
 function isOwnedByTeam(entity: OwnedEntity, teamId: string, teamUserIds: Set<string>) {

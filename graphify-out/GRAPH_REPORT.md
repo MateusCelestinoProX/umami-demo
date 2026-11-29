@@ -1,27 +1,27 @@
 # Graph Report - umami-demo  (2026-11-29)
 
 ## Corpus Check
-- 1631 files · ~764,710 words
+- 1631 files · ~764,726 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 6357 nodes · 20464 edges · 245 communities (182 shown, 34 thin omitted)
+- 6360 nodes · 20468 edges · 247 communities (181 shown, 37 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 240 edges (avg confidence: 0.84)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `4b32a961`
+- Built from commit: `093eae83`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - operation.ts
-- parseRequest
-- useDateRange
-- hooks/index.ts
-- RequestOptions
-- badRequest
+- json
+- send/route.ts
 - useMessages
+- RequestOptions
+- prisma/index.ts
+- useLoginQuery
 - useApi
 - useMobile
 - api/websites/route.ts
@@ -35,8 +35,8 @@
 - lib/types.ts
 - .copy
 - lib/constants.ts
-- uuid
-- send/route.ts
+- canUpdateWebsite
+- PRISMA
 - src/client.ts
 - package.json
 - dependencies
@@ -51,15 +51,15 @@
 - prisma.ts
 - render.tsx
 - W
-- api-key.ts
+- lib/auth.test.ts
 - biome.json
 - U
-- lib/auth.ts
-- getPageviewMetrics.ts
+- db.ts
+- getBreakdown.ts
 - q
-- prisma/index.ts
+- badRequest
 - mcp/package.json
-- boardComponentRegistry.tsx
+- funnels/Funnel.tsx
 - ks
 - 2fa/verify/route.ts
 - Panel.tsx
@@ -74,12 +74,12 @@
 - defineTool
 - LogoutPage.tsx
 - proxy.ts
-- useTimezone
+- app.ts
 - devDependencies
 - helpers.ts
 - Heatmap.tsx
 - generators/sessions.ts
-- getHeatmap.ts
+- BoardViewHeader.tsx
 - compilerOptions
 - UmamiClient
 - it
@@ -87,13 +87,13 @@
 - generate-api-client.ts
 - .z
 - .normalize
-- IconLabel.tsx
+- useBoard
 - source-analysis.ts
 - record/route.ts
 - api-client/package.json
 - V
 - fetch.ts
-- BoardEditForm.tsx
+- PropertyFilterRecord.tsx
 - ar
 - app/layout.tsx
 - store/websites.ts
@@ -101,12 +101,12 @@
 - useLocale
 - lib/analytics-schema.ts
 - zt
-- lib/auth.test.ts
+- lib/auth.ts
 - check-missing-messages.js
 - generators/events.ts
 - prisma/user.ts
 - mcp/route.ts
-- date.ts
+- BoardEditColumn.tsx
 - [sessionId]/route.test.ts
 - getPerformance.ts
 - tracker/index.ts
@@ -118,8 +118,8 @@
 - next.config.ts
 - compilerOptions
 - compilerOptions
-- BoardRevenueMetricsTable.tsx
-- Chart.tsx
+- BoardProvider.tsx
+- BoardEditBody.tsx
 - getFunnel.ts
 - compilerOptions
 - tool.ts
@@ -128,12 +128,12 @@
 - Migrating from the hand-written `@umami/api-client`
 - le
 - subscription.ts
-- getWebsiteEvents.ts
+- SharePage.test.tsx
 - getPageviewExpandedMetrics.ts
 - UmamiRedisClient
 - app.json
-- parseDateRange
-- SideNav.tsx
+- EVENT_TYPE
+- LoginTwoFactorPage.tsx
 - download-language-names.js
 - getRevenueChart.ts
 - index.d.ts
@@ -142,34 +142,34 @@
 - cache.ts
 - saas.ts
 - seed/utils.ts
-- dashboard.ts
-- useUserQuery.ts
+- field-descriptions.ts
+- TwoFactorSetupModal.tsx
 - [userId]/2fa/contract.generated.ts
 - telemetry.js
 - .update
 - [boardId]/contract.generated.ts
-- isTwoFactorConfigured
+- getEventDataDateSeries.ts
 - check-db.js
 - test-api.ts
 - getAttribution.ts
 - compilerOptions
-- Performance.tsx
+- getSessionDataNumericSeries.ts
 - api-url.ts
-- colors.ts
+- LoginPage.tsx
 - TeamProvider.tsx
-- admin/websites/[websiteId]/page.tsx
-- BreakdownPage.tsx
+- WebsiteSettingsPage.tsx
+- params.ts
 - fields/route.test.ts
 - @umami/mcp
 - react.ts
 - lib/utils.ts
 - getWebsiteEventStats.ts
-- getBreakdown.ts
+- getWebsiteStats.ts
 - api/tsconfig.json
 - activity/route.test.ts
 - TestConsolePage
 - OpenAPI contracts
-- getJourney.ts
+- useWebsiteListChartsQuery.ts
 - two-factor.spec.ts
 - Report API migration
 - build-geo.js
@@ -191,49 +191,51 @@
 - [boardId]/shares/contract.generated.ts
 - dashboard/contract.generated.ts
 - status/contract.generated.ts
-- logout/contract.generated.ts
-- api/pixels/contract.generated.ts
-- [pixelId]/shares/contract.generated.ts
+- [pixelId]/contract.generated.ts
+- [teamId]/contract.generated.ts
+- IntersectionObserver
 - [teamId]/users/contract.generated.ts
-- annotations/contract.generated.ts
-- saved/[replayId]/contract.generated.ts
-- batch/contract.generated.ts
+- api/boards/contract.generated.ts
+- api/links/contract.generated.ts
+- SSOPage.tsx
 - [websiteId]/shares/contract.generated.ts
 - react-zen.d.ts
 - repository
 - start-docker.sh
-- password/contract.generated.ts
-- pixels/charts/contract.generated.ts
+- 2fa/verify/contract.generated.ts
+- admin/teams/contract.generated.ts
 - [teamId]/links/contract.generated.ts
-- send/contract.generated.ts
-- [slug]/contract.generated.ts
-- [teamId]/pixels/contract.generated.ts
+- sso/contract.generated.ts
+- auth/verify/contract.generated.ts
+- heartbeat/contract.generated.ts
 - [userId]/websites/contract.generated.ts
-- events/contract.generated.ts
-- series/contract.generated.ts
-- fields/contract.generated.ts
-- reset/contract.generated.ts
-- session-data/date-series/contract.generated.ts
-- event-data/properties/contract.generated.ts
+- [websiteId]/contract.generated.ts
+- [userId]/teams/contract.generated.ts
+- event-data/contract.generated.ts
+- [eventId]/contract.generated.ts
+- event-data-pivot/array-series/contract.generated.ts
+- event-data-pivot/contract.generated.ts
 - expanded/contract.generated.ts
-- App.tsx
-- chart/contract.generated.ts
-- metrics/contract.generated.ts
-- session-data/numeric-stats/contract.generated.ts
+- UserTwoFactorSettings.tsx
+- recorder/contract.generated.ts
+- sessions/contract.generated.ts
+- session-data/properties/contract.generated.ts
 - SettingsLayout.tsx
-- session-data/property-series/contract.generated.ts
+- activity/contract.generated.ts
 - [sessionId]/properties/contract.generated.ts
 - engines
-- websites/[websiteId]/route.ts
+- parseRequest
 - vercel.json
 - install-systemd-user-service
 - useNavigation
-- WebsiteChart.tsx
+- [sessionId]/replays/contract.generated.ts
 - RealtimePage.tsx
+- transfer/contract.generated.ts
+- [websiteId]/values/contract.generated.ts
 - test/README.md
 
 ## God Nodes (most connected - your core abstractions)
-1. `useMessages()` - 549 edges
+1. `useMessages()` - 550 edges
 2. `parseRequest()` - 358 edges
 3. `json()` - 313 edges
 4. `unauthorized()` - 286 edges
@@ -257,80 +259,80 @@
   docker/proxy.ts → src/lib/match-configured-path.ts
 
 ## Import Cycles
-- 3-file cycle: `src/app/share/ShareProvider.tsx -> src/components/hooks/index.ts -> src/components/hooks/context/useShare.ts -> src/app/share/ShareProvider.tsx`
 - 3-file cycle: `src/app/(main)/boards/BoardProvider.tsx -> src/components/hooks/index.ts -> src/components/hooks/context/useBoard.ts -> src/app/(main)/boards/BoardProvider.tsx`
+- 3-file cycle: `src/app/share/ShareProvider.tsx -> src/components/hooks/index.ts -> src/components/hooks/context/useShare.ts -> src/app/share/ShareProvider.tsx`
 - 4-file cycle: `src/app/share/ShareProvider.tsx -> src/components/hooks/index.ts -> src/components/hooks/useFilterParameters.ts -> src/components/hooks/context/useShare.ts -> src/app/share/ShareProvider.tsx`
 - 4-file cycle: `src/app/share/ShareProvider.tsx -> src/components/hooks/index.ts -> src/components/hooks/useFilters.ts -> src/components/hooks/context/useShare.ts -> src/app/share/ShareProvider.tsx`
-- 5-file cycle: `src/app/share/ShareProvider.tsx -> src/components/hooks/index.ts -> src/components/hooks/queries/useSessionDataPivotQuery.ts -> src/components/hooks/useFilterParameters.ts -> src/components/hooks/context/useShare.ts -> src/app/share/ShareProvider.tsx`
 - 5-file cycle: `src/app/share/ShareProvider.tsx -> src/components/hooks/index.ts -> src/components/hooks/queries/useWebsiteSegmentsQuery.ts -> src/components/hooks/useFilterParameters.ts -> src/components/hooks/context/useShare.ts -> src/app/share/ShareProvider.tsx`
-- 5-file cycle: `src/app/(main)/boards/BoardProvider.tsx -> src/app/(main)/boards/boardComponentRegistry.tsx -> src/app/(main)/websites/[websiteId]/(reports)/utm/BoardUTM.tsx -> src/components/hooks/index.ts -> src/components/hooks/context/useBoard.ts -> src/app/(main)/boards/BoardProvider.tsx`
-- 5-file cycle: `src/app/(main)/boards/BoardProvider.tsx -> src/app/(main)/boards/boardComponentRegistry.tsx -> src/app/(main)/websites/[websiteId]/realtime/BoardRealtimeActiveUsers.tsx -> src/components/hooks/index.ts -> src/components/hooks/context/useBoard.ts -> src/app/(main)/boards/BoardProvider.tsx`
-- 5-file cycle: `src/app/share/ShareProvider.tsx -> src/components/hooks/index.ts -> src/components/hooks/queries/useSessionDataPropertiesQuery.ts -> src/components/hooks/useFilterParameters.ts -> src/components/hooks/context/useShare.ts -> src/app/share/ShareProvider.tsx`
 - 5-file cycle: `src/app/share/ShareProvider.tsx -> src/components/hooks/index.ts -> src/components/hooks/queries/useEventDataQuery.ts -> src/components/hooks/useFilterParameters.ts -> src/components/hooks/context/useShare.ts -> src/app/share/ShareProvider.tsx`
+- 5-file cycle: `src/app/(main)/boards/BoardProvider.tsx -> src/app/(main)/boards/boardComponentRegistry.tsx -> src/app/(main)/websites/[websiteId]/(reports)/revenue/BoardRevenueChart.tsx -> src/components/hooks/index.ts -> src/components/hooks/context/useBoard.ts -> src/app/(main)/boards/BoardProvider.tsx`
+- 5-file cycle: `src/app/(main)/boards/BoardProvider.tsx -> src/app/(main)/boards/boardComponentRegistry.tsx -> src/app/(main)/websites/[websiteId]/realtime/BoardRealtimeMetricsBar.tsx -> src/components/hooks/index.ts -> src/components/hooks/context/useBoard.ts -> src/app/(main)/boards/BoardProvider.tsx`
+- 5-file cycle: `src/app/(main)/boards/BoardProvider.tsx -> src/app/(main)/boards/boardComponentRegistry.tsx -> src/app/(main)/pixels/[pixelId]/PixelMetricsBar.tsx -> src/components/hooks/index.ts -> src/components/hooks/context/useBoard.ts -> src/app/(main)/boards/BoardProvider.tsx`
+- 5-file cycle: `src/app/share/ShareProvider.tsx -> src/components/hooks/index.ts -> src/components/hooks/queries/useWebsitePageviewsQuery.ts -> src/components/hooks/useFilterParameters.ts -> src/components/hooks/context/useShare.ts -> src/app/share/ShareProvider.tsx`
+- 5-file cycle: `src/app/share/ShareProvider.tsx -> src/components/hooks/index.ts -> src/components/hooks/queries/useWebsiteStatsQuery.ts -> src/components/hooks/useFilterParameters.ts -> src/components/hooks/context/useShare.ts -> src/app/share/ShareProvider.tsx`
 - 5-file cycle: `src/app/(main)/boards/BoardProvider.tsx -> src/app/(main)/boards/boardComponentRegistry.tsx -> src/app/(main)/links/[linkId]/LinkMetricsBar.tsx -> src/components/hooks/index.ts -> src/components/hooks/context/useBoard.ts -> src/app/(main)/boards/BoardProvider.tsx`
-- 5-file cycle: `src/app/share/ShareProvider.tsx -> src/components/hooks/index.ts -> src/components/hooks/queries/useWeeklyTrafficQuery.ts -> src/components/hooks/useFilterParameters.ts -> src/components/hooks/context/useShare.ts -> src/app/share/ShareProvider.tsx`
-- 5-file cycle: `src/app/share/ShareProvider.tsx -> src/components/hooks/index.ts -> src/components/hooks/queries/useReplaysQuery.ts -> src/components/hooks/useFilterParameters.ts -> src/components/hooks/context/useShare.ts -> src/app/share/ShareProvider.tsx`
-- 5-file cycle: `src/app/share/ShareProvider.tsx -> src/components/hooks/index.ts -> src/components/hooks/queries/useEventDataPivotQuery.ts -> src/components/hooks/useFilterParameters.ts -> src/components/hooks/context/useShare.ts -> src/app/share/ShareProvider.tsx`
-- 5-file cycle: `src/app/share/ShareProvider.tsx -> src/components/hooks/index.ts -> src/components/hooks/queries/useEventDataPropertiesQuery.ts -> src/components/hooks/useFilterParameters.ts -> src/components/hooks/context/useShare.ts -> src/app/share/ShareProvider.tsx`
-- 5-file cycle: `src/app/share/ShareProvider.tsx -> src/components/hooks/index.ts -> src/components/hooks/queries/usePropertyArraySeriesQuery.ts -> src/components/hooks/useFilterParameters.ts -> src/components/hooks/context/useShare.ts -> src/app/share/ShareProvider.tsx`
-- 5-file cycle: `src/app/share/ShareProvider.tsx -> src/components/hooks/index.ts -> src/components/hooks/queries/usePropertyDateSeriesQuery.ts -> src/components/hooks/useFilterParameters.ts -> src/components/hooks/context/useShare.ts -> src/app/share/ShareProvider.tsx`
-- 5-file cycle: `src/app/share/ShareProvider.tsx -> src/components/hooks/index.ts -> src/components/hooks/queries/usePropertyFieldsQuery.ts -> src/components/hooks/useFilterParameters.ts -> src/components/hooks/context/useShare.ts -> src/app/share/ShareProvider.tsx`
-- 5-file cycle: `src/app/share/ShareProvider.tsx -> src/components/hooks/index.ts -> src/components/hooks/queries/usePropertyNumericSeriesQuery.ts -> src/components/hooks/useFilterParameters.ts -> src/components/hooks/context/useShare.ts -> src/app/share/ShareProvider.tsx`
-- 5-file cycle: `src/app/share/ShareProvider.tsx -> src/components/hooks/index.ts -> src/components/hooks/queries/usePropertyNumericStatsQuery.ts -> src/components/hooks/useFilterParameters.ts -> src/components/hooks/context/useShare.ts -> src/app/share/ShareProvider.tsx`
+- 5-file cycle: `src/app/(main)/boards/BoardProvider.tsx -> src/app/(main)/boards/boardComponentRegistry.tsx -> src/app/(main)/websites/[websiteId]/events/EventsMetricsBar.tsx -> src/components/hooks/index.ts -> src/components/hooks/context/useBoard.ts -> src/app/(main)/boards/BoardProvider.tsx`
+- 5-file cycle: `src/app/(main)/boards/BoardProvider.tsx -> src/app/(main)/boards/boardComponentRegistry.tsx -> src/app/(main)/websites/[websiteId]/realtime/BoardRealtimeActiveUsers.tsx -> src/components/hooks/index.ts -> src/components/hooks/context/useBoard.ts -> src/app/(main)/boards/BoardProvider.tsx`
+- 5-file cycle: `src/app/(main)/boards/BoardProvider.tsx -> src/app/(main)/boards/boardComponentRegistry.tsx -> src/app/(main)/websites/[websiteId]/realtime/BoardRealtimeChart.tsx -> src/components/hooks/index.ts -> src/components/hooks/context/useBoard.ts -> src/app/(main)/boards/BoardProvider.tsx`
+- 5-file cycle: `src/app/(main)/boards/BoardProvider.tsx -> src/app/(main)/boards/boardComponentRegistry.tsx -> src/app/(main)/websites/[websiteId]/(reports)/goals/BoardGoal.tsx -> src/components/hooks/index.ts -> src/components/hooks/context/useBoard.ts -> src/app/(main)/boards/BoardProvider.tsx`
+- 5-file cycle: `src/app/(main)/boards/BoardProvider.tsx -> src/app/(main)/boards/boardComponentRegistry.tsx -> src/app/(main)/websites/[websiteId]/(reports)/revenue/BoardRevenueMetricsBar.tsx -> src/components/hooks/index.ts -> src/components/hooks/context/useBoard.ts -> src/app/(main)/boards/BoardProvider.tsx`
+- 5-file cycle: `src/app/(main)/boards/BoardProvider.tsx -> src/app/(main)/boards/boardComponentRegistry.tsx -> src/app/(main)/websites/[websiteId]/(reports)/revenue/BoardRevenueMetricsTable.tsx -> src/components/hooks/index.ts -> src/components/hooks/context/useBoard.ts -> src/app/(main)/boards/BoardProvider.tsx`
+- 5-file cycle: `src/app/(main)/boards/BoardProvider.tsx -> src/app/(main)/boards/boardComponentRegistry.tsx -> src/app/(main)/websites/[websiteId]/(reports)/utm/BoardUTM.tsx -> src/components/hooks/index.ts -> src/components/hooks/context/useBoard.ts -> src/app/(main)/boards/BoardProvider.tsx`
+- 5-file cycle: `src/app/(main)/boards/BoardProvider.tsx -> src/app/(main)/boards/boardComponentRegistry.tsx -> src/app/(main)/websites/[websiteId]/WebsiteChart.tsx -> src/components/hooks/index.ts -> src/components/hooks/context/useBoard.ts -> src/app/(main)/boards/BoardProvider.tsx`
 
-## Communities (245 total, 34 thin omitted)
+## Communities (247 total, 37 thin omitted)
 
 ### Community 0 - "operation.ts"
 Cohesion: 0.01
-Nodes (151): operation1, operations, operation1, operations, operation1, operations, operation1, operations (+143 more)
+Nodes (147): operation1, operations, operation1, operations, operation1, operations, operation1, operations (+139 more)
 
-### Community 1 - "parseRequest"
+### Community 1 - "json"
 Cohesion: 0.06
-Nodes (138): POST(), GET(), POST(), GET(), GET(), GET(), GET(), GET() (+130 more)
+Nodes (123): schema, GET(), schema, GET(), GET(), GET(), GET(), GET() (+115 more)
 
-### Community 2 - "useDateRange"
-Cohesion: 0.12
-Nodes (30): LinkMetricsBar(), PixelMetricsBar(), CompareTables(), EventsMetricsBar(), Attribution(), AttributionTable(), AttributionProps, AttributionPage() (+22 more)
+### Community 2 - "send/route.ts"
+Cohesion: 0.06
+Nodes (33): POST(), parseRequestMock, redisMock, POST(), dynamic, GET(), headers, POST() (+25 more)
 
-### Community 3 - "hooks/index.ts"
-Cohesion: 0.05
-Nodes (51): BoardDeleteButton(), BoardShareCreateForm(), BoardShareDialog(), BoardShareDialogContent(), BoardSharesTable(), LinkDeleteButton(), PixelDeleteButton(), ApiKeyDeleteButton() (+43 more)
-
-### Community 5 - "badRequest"
-Cohesion: 0.05
-Nodes (88): POST(), DELETE(), GET(), POST(), GET(), POST(), GET(), POST() (+80 more)
-
-### Community 6 - "useMessages"
+### Community 3 - "useMessages"
 Cohesion: 0.03
-Nodes (114): AdminTeamsDataTable(), AdminTeamsPage(), metadata, metadata, UserAddButton(), UserAddForm(), UserDeleteButton(), UserDeleteForm() (+106 more)
+Nodes (127): AdminSecurityPage(), metadata, AdminTeamsDataTable(), AdminTeamsPage(), AdminTeamsTable(), metadata, UserAddButton(), UserAddForm() (+119 more)
+
+### Community 5 - "prisma/index.ts"
+Cohesion: 0.05
+Nodes (75): GET(), POST(), DELETE(), GET(), POST(), GET(), POST(), GET() (+67 more)
+
+### Community 6 - "useLoginQuery"
+Cohesion: 0.05
+Nodes (39): AdminLayout(), metadata, BoardAddButton(), BoardsPage(), metadata, metadata, PixelsDataTable(), PixelsPage() (+31 more)
 
 ### Community 7 - "useApi"
 Cohesion: 0.08
-Nodes (40): TeamWebsitesDataTable(), ApiKeyData, useApiKeysQuery(), useBoardSharesQuery(), useBoardsQuery(), useLinkSharesQuery(), useLinksQuery(), selector() (+32 more)
+Nodes (48): BoardShareCreateForm(), LinkShareForm(), TeamWebsitesDataTable(), WebsiteData(), useActiveUsersQuery(), ApiKeyData, useApiKeysQuery(), useBoardSharesQuery() (+40 more)
 
 ### Community 8 - "useMobile"
 Cohesion: 0.04
-Nodes (66): AdminTeamsTable(), UsersTable(), AdminWebsitesTable(), Annotation, AnnotationEditForm(), View, CohortAddButton(), CohortsDataTable() (+58 more)
+Nodes (45): metadata, UsersDataTable(), UsersPage(), UsersTable(), AdminWebsitesDataTable(), AdminWebsitesPage(), metadata, EventDataPivotTable() (+37 more)
 
 ### Community 9 - "api/websites/route.ts"
-Cohesion: 0.07
-Nodes (40): dynamic, GET(), headers, GET(), GET(), GET(), POST(), POST() (+32 more)
+Cohesion: 0.09
+Nodes (35): GET(), GET(), GET(), GET(), createWebsiteRequestSchema, listWebsitesQuerySchema, replayConfigInputSchema, updateWebsiteRequestSchema (+27 more)
 
 ### Community 10 - "boards.ts"
-Cohesion: 0.07
-Nodes (51): BoardCloneFormValues, getDefaultValues(), ComponentDefinition, ConfigField, getComponentDefinition(), getComponentDefinitions(), BoardFormValues, getDefaultValues() (+43 more)
+Cohesion: 0.15
+Nodes (19): BoardCloneFormValues, ComponentDefinition, ConfigField, getComponentDefinitions(), BoardFormValues, BoardComponentSelect(), COMPONENT_GROUP_ORDER, BOARD_COMPONENT_COMPATIBILITY_MATRIX (+11 more)
 
 ### Community 11 - "runQuery"
 Cohesion: 0.04
-Nodes (88): DEFAULT_RESET_DATE, CLICKHOUSE, getDatabaseType(), notImplemented(), POSTGRESQL, PRISMA, runQuery(), ActiveVisitors (+80 more)
+Nodes (67): DEFAULT_RESET_DATE, HEATMAP_EVENT_TYPE, CLICKHOUSE, runQuery(), ActiveVisitors, EventDataNumericStats, SessionDataValue, WebsiteDateRange (+59 more)
 
 ### Community 12 - "MetricLabel.tsx"
-Cohesion: 0.08
-Nodes (30): RealtimeCountries(), FilterLink(), FilterLinkProps, FilterRecord(), FilterRecordProps, getSelectedValues(), useWebsiteValuesQuery(), countryNames (+22 more)
+Cohesion: 0.05
+Nodes (51): Breakdown(), BreakdownProps, BreakdownPage(), FieldsButton(), FieldSelectForm(), metadata, SessionInfo(), WebsiteExpandedView() (+43 more)
 
 ### Community 13 - "[websiteId]/analytics-schema.ts"
-Cohesion: 0.06
-Nodes (45): createWebsiteOperation, listWebsitesOperation, operations, createWebsiteRequestSchema, listWebsitesQuerySchema, replayConfigInputSchema, updateWebsiteRequestSchema, nullableDateTimeSchema (+37 more)
+Cohesion: 0.07
+Nodes (37): createWebsiteOperation, listWebsitesOperation, operations, nullableDateTimeSchema, nullableUuidSchema, replayConfigSchema, websiteIdPathSchema, websitePageSchema (+29 more)
 
 ### Community 14 - "mcp-os-webgl.js"
 Cohesion: 0.05
@@ -341,28 +343,28 @@ Cohesion: 0.03
 Nodes (54): _, ae(), at, bs(), bt(), ce(), ct(), dt (+46 more)
 
 ### Community 16 - "notFound"
-Cohesion: 0.09
-Nodes (44): POST(), POST(), parseRequestMock, redisMock, DELETE(), GET(), POST(), DELETE() (+36 more)
+Cohesion: 0.11
+Nodes (36): POST(), POST(), POST(), DELETE(), GET(), POST(), DELETE(), GET() (+28 more)
 
 ### Community 17 - "lib/types.ts"
 Cohesion: 0.05
-Nodes (61): DataGridProps, EVENT_TYPE, AuthType, BoardRow, DateParams, EventDataDateSeriesPoint, EventDataPivotRow, EventPropertyFilter (+53 more)
+Nodes (52): AuthType, BoardRow, DateParams, EventDataPivotRow, FilterParams, ObjectValues, Operator, PageParams (+44 more)
 
 ### Community 18 - ".copy"
 Cohesion: 0.05
 Nodes (20): cr, Ee(), er, v(), he(), ke, ki(), Lt (+12 more)
 
 ### Community 19 - "lib/constants.ts"
-Cohesion: 0.08
-Nodes (43): VersionSetting(), CURRENT_VERSION, DATA_TYPES, DATETIME_REGEX, DEFAULT_DATE_COMPARE, EMAIL_DOMAINS, LLM_DOMAINS, OPERATORS (+35 more)
-
-### Community 20 - "uuid"
 Cohesion: 0.06
-Nodes (54): GET(), POST(), GET(), POST(), GET(), POST(), POST(), GET() (+46 more)
+Nodes (56): RealtimeChartProps, COLLECTION_TYPE, CURRENT_VERSION, DASHBOARD_CONFIG, DATA_TYPES, DATETIME_REGEX, DEFAULT_ANIMATION_DURATION, DEFAULT_DATE_COMPARE (+48 more)
 
-### Community 21 - "send/route.ts"
+### Community 20 - "canUpdateWebsite"
 Cohesion: 0.05
-Nodes (82): Cache, POST(), schema, callPOST(), createSessionMock, defaultClientInfo, fetchWebsiteMock, getClientInfoMock (+74 more)
+Nodes (62): GET(), schema, DELETE(), GET(), POST(), GET(), POST(), canUpdateWebsiteMock (+54 more)
+
+### Community 21 - "PRISMA"
+Cohesion: 0.07
+Nodes (60): callPOST(), createSessionMock, defaultClientInfo, fetchWebsiteMock, getClientInfoMock, getSchema(), hasBlockedIpMock, isbotMock (+52 more)
 
 ### Community 22 - "src/client.ts"
 Cohesion: 0.07
@@ -381,20 +383,20 @@ Cohesion: 0.12
 Nodes (23): point, PURCHASE_REVENUES, test, WorkerFixtures, WorkerTokens, Credentials, login(), EVENT_TYPE (+15 more)
 
 ### Community 26 - "useDateParameters"
-Cohesion: 0.08
-Nodes (48): useEventDataPivotQuery(), useEventDataPropertiesQuery(), useEventDataQuery(), EventStatsApiResponse, EventStatsData, useEventStatsQuery(), usePropertyArraySeriesQuery(), usePropertyDateSeriesQuery() (+40 more)
+Cohesion: 0.09
+Nodes (43): SessionProperties(), useEventDataPivotQuery(), useEventDataQuery(), EventStatsApiResponse, EventStatsData, useEventStatsQuery(), usePropertyArraySeriesQuery(), usePropertyDateSeriesQuery() (+35 more)
 
 ### Community 27 - "svg/index.ts"
-Cohesion: 0.02
-Nodes (51): LoginForm(), LoginPage(), LoginPageWrapper(), dynamic, metadata, LoginTwoFactorPage(), metadata, DateRangeSetting() (+43 more)
+Cohesion: 0.03
+Nodes (16): EVENT_TYPES, Journey(), JourneyProps, useJourneyQuery(), useEscapeKey(), EventData(), SvgBarChart, SvgFunnel() (+8 more)
 
 ### Community 28 - "lib/dates.ts"
 Cohesion: 0.07
 Nodes (34): DateRange, dateRangeInput, parseDateRange(), parseTimestamp(), timeUnit, timezone, McpToolError, Filters (+26 more)
 
 ### Community 29 - "document.ts"
-Cohesion: 0.05
-Nodes (60): expected, outputFile, projectRoot, verbose, byRoute, execFileAsync, existingGeneratedFiles, formatter (+52 more)
+Cohesion: 0.06
+Nodes (51): expected, outputFile, projectRoot, verbose, byRoute, execFileAsync, existingGeneratedFiles, formatter (+43 more)
 
 ### Community 30 - "scripts"
 Cohesion: 0.04
@@ -409,20 +411,20 @@ Cohesion: 0.08
 Nodes (38): reporters, ApiRequestOptions, ApiResponse, HttpMethod, allowlist, AllowlistEntry, createMatcher(), getPathname() (+30 more)
 
 ### Community 33 - "prisma.ts"
-Cohesion: 0.07
-Nodes (39): client, DATE_FORMATS, DATE_STRING_FORMATS, EQUALITY_OPERATORS, executeRawQuery(), getCastColumnQuery(), getClient(), getCohortQuery() (+31 more)
+Cohesion: 0.08
+Nodes (34): client, DATE_FORMATS, DATE_STRING_FORMATS, EQUALITY_OPERATORS, executeRawQuery(), getCastColumnQuery(), getClient(), getCohortQuery() (+26 more)
 
 ### Community 34 - "render.tsx"
-Cohesion: 0.06
-Nodes (21): mockPush, mockRenderUrl, mockUseNavigation, mockUseWebsiteAnnotationsQuery, mockDateRange, mockValues, mockDateRange, mockValues (+13 more)
+Cohesion: 0.10
+Nodes (13): mockPush, mockRenderUrl, mockUseNavigation, mockUseWebsiteAnnotationsQuery, mockDateRange, mockValues, mockDateRange, mockValues (+5 more)
 
 ### Community 35 - "W"
 Cohesion: 0.05
 Nodes (15): bi(), Fs(), _i(), on, pn, pt, rr, Se() (+7 more)
 
-### Community 36 - "api-key.ts"
-Cohesion: 0.15
-Nodes (21): DELETE(), deleteRequest(), mocks, parseRequestMock, GET(), POST(), mocks, parseRequestMock (+13 more)
+### Community 36 - "lib/auth.test.ts"
+Cohesion: 0.09
+Nodes (30): DELETE(), deleteRequest(), mocks, parseRequestMock, GET(), POST(), mocks, parseRequestMock (+22 more)
 
 ### Community 37 - "biome.json"
 Cohesion: 0.05
@@ -432,49 +434,49 @@ Nodes (42): source, assist, actions, enabled, noImportantStyles, useExhaustiveDe
 Cohesion: 0.05
 Nodes (17): ai(), di(), fi(), gi(), hi(), ii(), li(), mi() (+9 more)
 
-### Community 39 - "lib/auth.ts"
-Cohesion: 0.15
-Nodes (21): POST(), mocks, loginRequestSchema, isApiKey(), checkApiKeyAuth(), checkAuth(), getBearerToken(), log (+13 more)
+### Community 39 - "db.ts"
+Cohesion: 0.11
+Nodes (20): getDatabaseType(), KAFKA, KAFKA_PRODUCER, POSTGRESQL, connect(), enabled, getClient(), getMaxMessageBytes() (+12 more)
 
-### Community 40 - "getPageviewMetrics.ts"
-Cohesion: 0.07
-Nodes (33): FILTER_COLUMNS, SESSION_COLUMNS, clickhouseQuery(), EventExpandedMetricData, EventExpandedMetricParameters, getEventExpandedMetrics(), relationalQuery(), clickhouseQuery() (+25 more)
+### Community 40 - "getBreakdown.ts"
+Cohesion: 0.08
+Nodes (33): FILTER_COLUMNS, SESSION_COLUMNS, clickhouseQuery(), parseFields(), parseFieldsByName(), relationalQuery(), clickhouseQuery(), EventExpandedMetricData (+25 more)
 
 ### Community 41 - "q"
 Cohesion: 0.07
 Nodes (11): As(), br, p(), gr, K, kr, nr, q (+3 more)
 
-### Community 42 - "prisma/index.ts"
-Cohesion: 0.08
-Nodes (45): GET(), POST(), GET(), POST(), DELETE(), GET(), POST(), GET() (+37 more)
+### Community 42 - "badRequest"
+Cohesion: 0.04
+Nodes (91): GET(), DELETE(), GET(), POST(), GET(), DELETE(), GET(), POST() (+83 more)
 
 ### Community 43 - "mcp/package.json"
 Cohesion: 0.05
 Nodes (40): author, bin, umami-mcp, dependencies, @modelcontextprotocol/server, @umami/api-client, zod, description (+32 more)
 
-### Community 44 - "boardComponentRegistry.tsx"
-Cohesion: 0.08
-Nodes (24): CATEGORIES, componentDefinitions, CURRENCY_OPTIONS, definitionMap, LIMIT_OPTIONS, METRIC_TYPES, PIXEL_LINK_METRIC_TYPES, REVENUE_METRIC_TYPE_OPTIONS (+16 more)
+### Community 44 - "funnels/Funnel.tsx"
+Cohesion: 0.06
+Nodes (37): ProfileHeader(), metadata, WebsitesSettingsPage(), BoardFunnel(), EventDataFilterRow(), EventDataFilterRowProps, getEventDataDateRange(), OperatorSelect() (+29 more)
 
 ### Community 45 - "ks"
 Cohesion: 0.08
 Nodes (4): ci(), ge(), ks, me()
 
 ### Community 46 - "2fa/verify/route.ts"
-Cohesion: 0.21
-Nodes (20): POST(), mocks, POST(), mocks, POST(), mocks, forbidden(), serviceUnavailable() (+12 more)
+Cohesion: 0.24
+Nodes (18): POST(), mocks, POST(), mocks, POST(), mocks, serviceUnavailable(), generateBackupCodes() (+10 more)
 
 ### Community 47 - "Panel.tsx"
-Cohesion: 0.04
-Nodes (50): AdminWebsitesDataTable(), AdminWebsitesPage(), metadata, AnnotationsButton(), AnnotationsModal(), metadata, metadata, ReplayModal() (+42 more)
+Cohesion: 0.05
+Nodes (47): App(), metadata, ApiKeysPage(), ApiKeysTable(), metadata, DateRangeSetting(), CohortAddButton(), CohortsDataTable() (+39 more)
 
 ### Community 48 - "entities.ts"
 Cohesion: 0.24
 Nodes (15): ENTITY_TYPE, ROLES, UNKNOWN_UUID, createLink(), createPixel(), createTeam(), createWebsite(), deleteLink() (+7 more)
 
 ### Community 49 - "ReactQueryOptions"
-Cohesion: 0.15
-Nodes (20): mocks, useAnalyticsQuery(), DateRange, useFunnelQuery(), useGoalQuery(), usePerformanceStatsQuery(), useRetentionQuery(), useUTMMetricsQuery() (+12 more)
+Cohesion: 0.13
+Nodes (24): PerformanceMetricsTable(), mocks, useAnalyticsQuery(), useAttributionQuery(), DateRange, useDateRangeQuery(), useFunnelQuery(), useGoalQuery() (+16 more)
 
 ### Community 50 - "mcp/src/index.ts"
 Cohesion: 0.13
@@ -486,15 +488,15 @@ Nodes (23): RevenueConfig, batchInsertEventData(), batchInsertEvents(), batchIns
 
 ### Community 52 - "SharePage.tsx"
 Cohesion: 0.05
-Nodes (58): LinkControls(), excludedIds, LinkPage(), LinkPanels(), metadata, metadata, PixelControls(), excludedIds (+50 more)
+Nodes (57): excludedIds, LinkPage(), metadata, metadata, excludedIds, PixelPage(), PixelContext, PixelProvider() (+49 more)
 
 ### Community 53 - "clickhouse.ts"
-Cohesion: 0.13
-Nodes (26): CLICKHOUSE_BUCKET_FORMATS, CLICKHOUSE_DATE_FORMATS, connect(), enabled, EQUALITY_OPERATORS, findFirst(), findUnique(), getClient() (+18 more)
+Cohesion: 0.09
+Nodes (36): CLICKHOUSE_BUCKET_FORMATS, CLICKHOUSE_DATE_FORMATS, connect(), enabled, EQUALITY_OPERATORS, findFirst(), findUnique(), getClient() (+28 more)
 
 ### Community 54 - "getRealtimeActivity.ts"
-Cohesion: 0.16
-Nodes (18): EVENT_COLUMNS, RealtimeActivity, RealtimeEvent, clickhouseQuery(), getRealtimeActivity(), relationalQuery(), getRealtimeData(), increment() (+10 more)
+Cohesion: 0.23
+Nodes (13): RealtimeActivity, RealtimeEvent, clickhouseQuery(), getRealtimeActivity(), relationalQuery(), getRealtimeData(), increment(), clickhouseQuery() (+5 more)
 
 ### Community 55 - "UpdateNotice.tsx"
 Cohesion: 0.20
@@ -512,9 +514,9 @@ Nodes (4): LogoutPage(), dynamic, metadata, removeClientAuthToken()
 Cohesion: 0.24
 Nodes (13): apiHeaders, applyStaticScriptHeaders(), config, contentSecurityPolicy, customCollectEndpoint(), customScriptName(), customScriptUrl(), disableLogin() (+5 more)
 
-### Community 59 - "useTimezone"
-Cohesion: 0.07
-Nodes (41): timezones, TimezoneSetting(), metadata, RevenuePage(), ALL_SECTION_IDS, getSharePath(), selector(), ShareContext (+33 more)
+### Community 59 - "app.ts"
+Cohesion: 0.08
+Nodes (34): ALL_SECTION_IDS, getSharePath(), selector(), ShareContext, ShareData, ShareProvider(), useShareTokenQuery(), Config (+26 more)
 
 ### Community 60 - "devDependencies"
 Cohesion: 0.06
@@ -525,16 +527,16 @@ Cohesion: 0.18
 Nodes (17): teams, users, websites, addTeam(), addUser(), addWebsite(), Auth, authHeaders() (+9 more)
 
 ### Community 62 - "Heatmap.tsx"
-Cohesion: 0.10
-Nodes (26): ClickHeatmapView(), getDefaultScreenWidthBucket(), getNormalizedBucketPoints(), getScreenWidthBuckets(), getScreenWidthBucketWidth(), getScrollScreenWidthMetrics(), getSelectedScrollBuckets(), getSnapshotFrameHeight() (+18 more)
+Cohesion: 0.07
+Nodes (45): ClickHeatmapView(), getDefaultScreenWidthBucket(), getNormalizedBucketPoints(), getScreenWidthBuckets(), getScreenWidthBucketWidth(), getScrollScreenWidthMetrics(), getSelectedScrollBuckets(), getSnapshotFrameHeight() (+37 more)
 
 ### Community 63 - "generators/sessions.ts"
 Cohesion: 0.12
 Nodes (25): browsersByDevice, DeviceInfo, DeviceType, deviceWeights, getRandomDevice(), osByDevice, screensByDevice, countryWeights (+17 more)
 
-### Community 64 - "getHeatmap.ts"
-Cohesion: 0.17
-Nodes (22): HEATMAP_EVENT_TYPE, buildHeatmapPageUrl(), clickhouseQuery(), emptyScroll(), getClickhouseHeatmapFilterContext(), getClickhouseHeatmapPathFilterContext(), getFirstDomain(), getHeatmapPathFilters() (+14 more)
+### Community 64 - "BoardViewHeader.tsx"
+Cohesion: 0.23
+Nodes (11): BoardCloneButton(), BoardEntityBadge(), BoardViewHeader(), useBoardEntityAvailability(), useBoardEntityBadgeProps(), LinkContext, LinkProvider(), useLinkQuery() (+3 more)
 
 ### Community 65 - "compilerOptions"
 Cohesion: 0.07
@@ -564,9 +566,9 @@ Nodes (4): Gs(), Hs(), qs(), Xs()
 Cohesion: 0.09
 Nodes (8): ji(), kt(), mr, tr, R(), Ut(), we(), yr
 
-### Community 72 - "IconLabel.tsx"
-Cohesion: 0.05
-Nodes (49): AdminLayout(), metadata, BoardAddButton(), BoardEntityBadge(), BoardControls(), BoardDesignHeader(), BoardDesignPage(), BoardViewBody() (+41 more)
+### Community 72 - "useBoard"
+Cohesion: 0.18
+Nodes (11): BoardControls(), BoardDesignHeader(), BoardDesignPage(), BoardViewBody(), BoardViewPage(), metadata, metadata, LinkControls() (+3 more)
 
 ### Community 73 - "source-analysis.ts"
 Cohesion: 0.18
@@ -574,7 +576,7 @@ Nodes (25): analyzeSourceOperation(), applyConstraint(), booleanSchema(), collec
 
 ### Community 74 - "record/route.ts"
 Cohesion: 0.05
-Nodes (58): Cache, getRequestBodySize(), getUrlPath(), OPTIONS(), POST(), schema, parseRequestMock, GET() (+50 more)
+Nodes (57): Cache, getRequestBodySize(), getUrlPath(), OPTIONS(), POST(), schema, parseRequestMock, GET() (+49 more)
 
 ### Community 75 - "api-client/package.json"
 Cohesion: 0.08
@@ -585,20 +587,20 @@ Cohesion: 0.09
 Nodes (3): De(), qi(), V
 
 ### Community 77 - "fetch.ts"
-Cohesion: 0.21
-Nodes (12): TwoFactorVerifyParams, useTwoFactorVerifyMutation(), languageNames, useLanguageNames(), loadData(), ErrorResponse, FetchResponse, httpDelete() (+4 more)
+Cohesion: 0.19
+Nodes (13): TwoFactorVerifyParams, useTwoFactorVerifyMutation(), loadData(), languageNames, useLanguageNames(), loadData(), ErrorResponse, FetchResponse (+5 more)
 
-### Community 78 - "BoardEditForm.tsx"
-Cohesion: 0.17
-Nodes (16): BoardCloneForm(), BoardEditForm(), BoardEditBody(), useBoardEntityBadgeProps(), PixelContext, PixelProvider(), useBoardQuery(), useLinkQuery() (+8 more)
+### Community 78 - "PropertyFilterRecord.tsx"
+Cohesion: 0.06
+Nodes (39): BoardCloneForm(), BoardEditForm(), DashboardContent(), DashboardViewPage(), metadata, TopNav(), SessionData(), Badge() (+31 more)
 
 ### Community 79 - "ar"
 Cohesion: 0.16
 Nodes (3): ar, dr(), pr()
 
 ### Community 80 - "app/layout.tsx"
-Cohesion: 0.13
-Nodes (15): generateMetadata(), inter, client, MessagesProvider(), Providers(), DemoIntroOverlay(), McpOsBackground(), SHADER_PRESETS (+7 more)
+Cohesion: 0.11
+Nodes (16): generateMetadata(), inter, client, MessagesProvider(), Providers(), ErrorBoundary(), DemoIntroOverlay(), McpOsBackground() (+8 more)
 
 ### Community 81 - "store/websites.ts"
 Cohesion: 0.36
@@ -609,20 +611,20 @@ Cohesion: 0.50
 Nodes (3): localToUtcMock, toUtcMock, useDateRangeMock
 
 ### Community 83 - "useLocale"
-Cohesion: 0.15
-Nodes (31): Retention(), getBucketDates(), RevenueChart(), RevenueChartProps, BarChart, BarChartComponent(), BarChartProps, dateFormats (+23 more)
+Cohesion: 0.03
+Nodes (164): CATEGORIES, componentDefinitions, CURRENCY_OPTIONS, definitionMap, LIMIT_OPTIONS, METRIC_TYPES, PIXEL_LINK_METRIC_TYPES, REVENUE_METRIC_TYPE_OPTIONS (+156 more)
 
 ### Community 84 - "lib/analytics-schema.ts"
 Cohesion: 0.05
-Nodes (69): loginOperation, loginResponseSchema, loginTeamSchema, loginUserSchema, operations, operations, operations, operations (+61 more)
+Nodes (73): loginOperation, loginResponseSchema, loginTeamSchema, loginUserSchema, operations, operations, operations, deleteWebsiteOperation (+65 more)
 
 ### Community 85 - "zt"
 Cohesion: 0.12
 Nodes (10): be(), Ie(), Ne(), nn(), or, rn, l(), h() (+2 more)
 
-### Community 86 - "lib/auth.test.ts"
-Cohesion: 0.13
-Nodes (16): getApiKeyByHashMock, getUserMock, mockApiKey(), parseSecureTokenMock, redisMock, updateApiKeyLastUsedMock, decrypt(), encrypt() (+8 more)
+### Community 86 - "lib/auth.ts"
+Cohesion: 0.16
+Nodes (21): checkAuth(), log, parseShareToken(), saveAuth(), PARTIAL_AUTH_TOKEN_TYPE, ROLE_PERMISSIONS, SHARE_CONTEXT_HEADER, SHARE_TOKEN_HEADER (+13 more)
 
 ### Community 87 - "check-missing-messages.js"
 Cohesion: 0.10
@@ -633,24 +635,24 @@ Cohesion: 0.14
 Nodes (19): generateClickId(), getRandomReferrer(), organicCampaigns, PaidCampaign, paidCampaigns, referralSites, ReferrerInfo, ReferrerType (+11 more)
 
 ### Community 89 - "prisma/user.ts"
-Cohesion: 0.07
-Nodes (41): GET(), DELETE(), GET(), POST(), canEnforceTwoFactorAuthForUserMock, isTwoFactorConfiguredMock, parseRequestMock, prismaMock (+33 more)
+Cohesion: 0.08
+Nodes (32): POST(), mocks, canEnforceTwoFactorAuthForUserMock, isTwoFactorConfiguredMock, parseRequestMock, prismaMock, prismaMockTransaction, updateUserMock (+24 more)
 
 ### Community 90 - "mcp/route.ts"
-Cohesion: 0.26
-Nodes (10): @umami/mcp, DELETE(), dynamic, GET(), handle(), handler, log, logger (+2 more)
+Cohesion: 0.19
+Nodes (15): @umami/mcp, DELETE(), dynamic, GET(), handle(), handler, log, logger (+7 more)
 
-### Community 91 - "date.ts"
-Cohesion: 0.09
-Nodes (32): listStyle, menuItemProps, MultiSelect(), MultiSelectItem(), MultiSelectProps, MonthSelect(), ARRAY_OPERATORS, BOOLEAN_OPERATORS (+24 more)
+### Community 91 - "BoardEditColumn.tsx"
+Cohesion: 0.33
+Nodes (12): getDefaultValues(), getComponentDefinition(), getDefaultValues(), BoardComponentRenderer, BoardComponentRendererComponent(), BoardEditBody(), BoardEditColumn(), BoardViewColumn() (+4 more)
 
 ### Community 92 - "[sessionId]/route.test.ts"
 Cohesion: 0.10
 Nodes (29): dynamic, GET(), GET(), POST(), DELETE(), GET(), POST(), DELETE() (+21 more)
 
 ### Community 93 - "getPerformance.ts"
-Cohesion: 0.32
-Nodes (9): getPerformance(), mocks, parameters, clickhouseQuery(), getPerformanceChart(), relationalQuery(), clickhouseQuery(), getPerformanceStats() (+1 more)
+Cohesion: 0.30
+Nodes (11): getPerformance(), PerformanceParameters, PerformanceResult, mocks, parameters, clickhouseQuery(), getPerformanceChart(), relationalQuery() (+3 more)
 
 ### Community 94 - "tracker/index.ts"
 Cohesion: 0.11
@@ -669,8 +671,8 @@ Cohesion: 0.36
 Nodes (7): asyncForEach(), dest, download(), downloadFile(), files, getUrl(), src
 
 ### Community 98 - "getEventDataArraySeries.ts"
-Cohesion: 0.18
-Nodes (13): EventDataSeriesPoint, clickhouseQuery(), getEventDataArraySeries(), relationalQuery(), clickhouseQuery(), getEventDataPropertySeries(), relationalQuery(), clickhouseQuery() (+5 more)
+Cohesion: 0.17
+Nodes (14): EventDataSeriesPoint, EventPropertyFilter, clickhouseQuery(), getEventDataArraySeries(), relationalQuery(), clickhouseQuery(), getEventDataPropertySeries(), relationalQuery() (+6 more)
 
 ### Community 99 - "declaration.d.ts"
 Cohesion: 0.12
@@ -688,13 +690,13 @@ Nodes (15): compilerOptions, esModuleInterop, forceConsistentCasingInFileNames, 
 Cohesion: 0.12
 Nodes (15): compilerOptions, esModuleInterop, forceConsistentCasingInFileNames, ignoreDeprecations, isolatedModules, lib, module, moduleResolution (+7 more)
 
-### Community 103 - "BoardRevenueMetricsTable.tsx"
-Cohesion: 0.30
-Nodes (8): BoardRevenueMetricsTable(), getRevenueTableTitle(), RevenueMetricsTable(), RevenueMetricsTableProps, RevenueMetricsData, RevenueMetricType, useRevenueMetricsQuery(), useRevenueStatsQuery()
+### Community 103 - "BoardProvider.tsx"
+Cohesion: 0.26
+Nodes (11): BoardContext, BoardContextValue, BoardProvider(), createDefaultBoard(), LayoutGetter, sanitizeBoardParameters(), createDefaultBoard(), DashboardProvider() (+3 more)
 
-### Community 104 - "Chart.tsx"
-Cohesion: 0.13
-Nodes (19): BubbleChartProps, Chart(), ChartProps, isSameMarkers(), AnnotationMarker, ChartAnnotation, ChartAnnotationMarkers(), formatAnnotationDate() (+11 more)
+### Community 104 - "BoardEditBody.tsx"
+Cohesion: 0.28
+Nodes (8): BUTTON_ROW_HEIGHT, MAX_COLUMNS, MAX_ROW_HEIGHT, MIN_COLUMN_WIDTH, MIN_ROW_HEIGHT, BoardEditRow(), BoardViewRow(), BoardColumn
 
 ### Community 105 - "getFunnel.ts"
 Cohesion: 0.17
@@ -721,32 +723,32 @@ Cohesion: 0.14
 Nodes (12): Compatibility overloads, Errors, Method names, Migrating from the hand-written `@umami/api-client`, Triage of the old surface, What changed, Errors, Escape hatch (+4 more)
 
 ### Community 112 - "subscription.ts"
-Cohesion: 0.23
-Nodes (11): FeatureName, FEATURES, CLOUD_FREE_TEAM_LIMIT, CLOUD_FREE_WEBSITE_LIMIT, CLOUD_PRO_TEAM_LIMIT, CLOUD_PRO_WEBSITE_LIMIT, DEFAULT_SUBSCRIPTION, getCloudTeamLimit() (+3 more)
+Cohesion: 0.29
+Nodes (9): CLOUD_FREE_TEAM_LIMIT, CLOUD_FREE_WEBSITE_LIMIT, CLOUD_PRO_TEAM_LIMIT, CLOUD_PRO_WEBSITE_LIMIT, DEFAULT_SUBSCRIPTION, getCloudTeamLimit(), getCloudWebsiteLimit(), Subscription (+1 more)
 
-### Community 113 - "getWebsiteEvents.ts"
-Cohesion: 0.20
-Nodes (11): DEFAULT_PAGE_SIZE, WebsiteEvent, clickhouseQuery(), getEventData(), relationalQuery(), clickhouseQuery(), getWebsiteEvents(), relationalQuery() (+3 more)
+### Community 113 - "SharePage.test.tsx"
+Cohesion: 0.19
+Nodes (6): initTheme, mockShare, resetTestNavigation(), setTestUrl(), testNavigation, ResizeObserver
 
 ### Community 114 - "getPageviewExpandedMetrics.ts"
 Cohesion: 0.23
 Nodes (12): GROUPED_DOMAINS, clickhouseQuery(), getPageviewColumn(), getPageviewExpandedMetrics(), PageviewExpandedMetricsData, PageviewExpandedMetricsParameters, relationalQuery(), loadModule() (+4 more)
 
 ### Community 115 - "UmamiRedisClient"
-Cohesion: 0.27
-Nodes (3): log, logError(), UmamiRedisClient
+Cohesion: 0.24
+Nodes (4): getClient(), log, logError(), UmamiRedisClient
 
 ### Community 116 - "app.json"
 Cohesion: 0.15
 Nodes (12): addons, description, generator, required, description, env, APP_SECRET, keywords (+4 more)
 
-### Community 117 - "parseDateRange"
-Cohesion: 0.30
-Nodes (9): GET(), schema, GET(), schema, GET(), schema, parseDateRange(), canViewBatchWebsites() (+1 more)
+### Community 117 - "EVENT_TYPE"
+Cohesion: 0.10
+Nodes (23): EVENT_TYPE, fetchSession(), PropertyValue, clickhouseQuery(), formatResults(), getWebsiteListCharts(), relationalQuery(), WebsiteListChartPoint (+15 more)
 
-### Community 118 - "SideNav.tsx"
-Cohesion: 0.08
-Nodes (25): AdminNav(), SettingsNav(), PanelButton(), SideNav(), WebsiteExpandedMenu(), WebsiteExpandedView(), WebsiteNav(), NavMenu() (+17 more)
+### Community 118 - "LoginTwoFactorPage.tsx"
+Cohesion: 0.36
+Nodes (8): LoginForm(), LoginTwoFactorPage(), SvgLogo(), setClientAuthToken(), consumeReturnUrl(), isSafeReturnUrl(), setReturnUrl(), setUser()
 
 ### Community 119 - "download-language-names.js"
 Cohesion: 0.36
@@ -776,13 +778,13 @@ Nodes (20): CustomEventConfig, JourneyConfig, PageConfig, SiteConfig, BLOG_SESSI
 Cohesion: 0.22
 Nodes (8): EventData, generateRevenue(), generateRevenueForEvents(), RevenueData, generateDatesBetween(), randomFloat(), subDays(), uuid()
 
-### Community 127 - "dashboard.ts"
-Cohesion: 0.36
-Nodes (6): DASHBOARD_CONFIG, DEFAULT_WEBSITE_LIMIT, initialState, saveDashboard(), store, useDashboard
+### Community 127 - "field-descriptions.ts"
+Cohesion: 0.33
+Nodes (9): applyFieldDescriptions(), dashboardDescriptions, describeContent(), describeParameters(), describeSchema(), fieldDescriptions, isObject(), JsonObject (+1 more)
 
-### Community 128 - "useUserQuery.ts"
-Cohesion: 0.53
-Nodes (3): UserContext, UserProvider(), useUserQuery()
+### Community 128 - "TwoFactorSetupModal.tsx"
+Cohesion: 0.31
+Nodes (4): focusInput(), OtpInput(), OtpInputProps, TwoFactorSetupModalProps
 
 ### Community 129 - "[userId]/2fa/contract.generated.ts"
 Cohesion: 0.40
@@ -800,9 +802,9 @@ Nodes (3): cs, is, Ys()
 Cohesion: 0.40
 Nodes (4): operation1, operation2, operation3, operations
 
-### Community 133 - "isTwoFactorConfigured"
-Cohesion: 0.21
-Nodes (12): POST(), mocks, POST(), encryptSecret(), getKey(), isTwoFactorConfigured(), KEY, TWO_FACTOR_CONFIGURATION_ERROR (+4 more)
+### Community 133 - "getEventDataDateSeries.ts"
+Cohesion: 0.33
+Nodes (7): EventDataDateSeriesPoint, clickhouseQuery(), getEventDataDateSeries(), relationalQuery(), clickhouseQuery(), getSessionDataDateSeries(), relationalQuery()
 
 ### Community 134 - "check-db.js"
 Cohesion: 0.29
@@ -820,29 +822,29 @@ Nodes (7): clickhouseQuery(), getModelQuery(), getUTMQuery(), relationalQuery(),
 Cohesion: 0.18
 Nodes (10): compilerOptions, declaration, module, moduleResolution, noEmit, outDir, target, extends (+2 more)
 
-### Community 138 - "Performance.tsx"
-Cohesion: 0.11
-Nodes (19): metadata, formatMetricValue(), METRIC_LABELS, METRICS, PERCENTILES, Performance(), PerformanceMetricsTable(), PerformanceProps (+11 more)
+### Community 138 - "getSessionDataNumericSeries.ts"
+Cohesion: 0.33
+Nodes (7): TimeSeriesValue, clickhouseQuery(), getEventDataNumericSeries(), relationalQuery(), clickhouseQuery(), getSessionDataNumericSeries(), relationalQuery()
 
 ### Community 139 - "api-url.ts"
 Cohesion: 0.36
 Nodes (8): ApiUrlOptions, APP_ROUTE_PATTERNS, getApiUrl(), isAbsoluteUrl(), isAppRoute(), joinPath(), trimLeadingSlash(), trimTrailingSlash()
 
-### Community 140 - "colors.ts"
-Cohesion: 0.40
-Nodes (6): getColor(), getPastel(), hex2RGB(), hex6(), rgb2Hex(), THEME_COLORS
+### Community 140 - "LoginPage.tsx"
+Cohesion: 0.32
+Nodes (5): LoginPage(), LoginPageWrapper(), dynamic, metadata, metadata
 
 ### Community 141 - "TeamProvider.tsx"
 Cohesion: 0.24
 Nodes (6): AdminTeamPage(), metadata, metadata, TeamSettingsPage(), TeamContext, TeamProvider()
 
-### Community 142 - "admin/websites/[websiteId]/page.tsx"
-Cohesion: 0.25
-Nodes (5): metadata, metadata, WebsiteSettingsPage(), metadata, SettingsPage()
+### Community 142 - "WebsiteSettingsPage.tsx"
+Cohesion: 0.14
+Nodes (10): metadata, metadata, WebsiteSettingsPage(), metadata, metadata, SettingsPage(), WebsiteSettings(), WebsiteLayout() (+2 more)
 
-### Community 143 - "BreakdownPage.tsx"
-Cohesion: 0.09
-Nodes (25): Breakdown(), BreakdownProps, BreakdownPage(), FieldsButton(), FieldSelectForm(), metadata, useBreakdownQuery(), Field (+17 more)
+### Community 143 - "params.ts"
+Cohesion: 0.13
+Nodes (19): fields, labels, nav, setup(), FilterEditFormProps, labels, messages, OPERATORS (+11 more)
 
 ### Community 144 - "fields/route.test.ts"
 Cohesion: 0.40
@@ -864,9 +866,9 @@ Nodes (5): chunkArray(), ensureArray(), hook(), shuffleArray(), sleep()
 Cohesion: 0.36
 Nodes (6): clickhouseQuery(), getWebsiteEventStats(), relationalQuery(), loadModule(), parseFiltersResult, WebsiteEventStatsData
 
-### Community 149 - "getBreakdown.ts"
-Cohesion: 0.16
-Nodes (16): fetchSession(), getTimestampDiffSQL(), clickhouseQuery(), getBreakdown(), parseFields(), parseFieldsByName(), relationalQuery(), clickhouseQuery() (+8 more)
+### Community 149 - "getWebsiteStats.ts"
+Cohesion: 0.12
+Nodes (19): EVENT_COLUMNS, clickhouseQuery(), getWebsiteStats(), relationalQuery(), loadModule(), parseFiltersResult, WebsiteStatsData, clickhouseQuery() (+11 more)
 
 ### Community 150 - "api/tsconfig.json"
 Cohesion: 0.25
@@ -880,9 +882,9 @@ Nodes (6): canViewWebsiteSectionMock, getLinkedDistinctIdsMock, getLinkedSession
 Cohesion: 0.29
 Nodes (6): Adding an operation, Commands, Generated API client, OpenAPI contracts, Operation IDs, Summaries and descriptions
 
-### Community 154 - "getJourney.ts"
+### Community 154 - "useWebsiteListChartsQuery.ts"
 Cohesion: 0.48
-Nodes (5): clickhouseQuery(), getJourneyQuery(), combineSequentialDuplicates(), parseResult(), relationalQuery()
+Nodes (6): useLinkListChartsQuery(), useListChartsQuery(), usePixelListChartsQuery(), useWebsiteListChartsQuery(), WebsiteListChartsResponse, WebsiteListChartData
 
 ### Community 155 - "two-factor.spec.ts"
 Cohesion: 0.48
@@ -956,23 +958,23 @@ Nodes (3): operation1, operation2, operations
 Cohesion: 0.50
 Nodes (3): operation1, operation2, operations
 
-### Community 177 - "api/pixels/contract.generated.ts"
-Cohesion: 0.50
-Nodes (3): operation1, operation2, operations
+### Community 176 - "[pixelId]/contract.generated.ts"
+Cohesion: 0.40
+Nodes (4): operation1, operation2, operation3, operations
 
-### Community 178 - "[pixelId]/shares/contract.generated.ts"
-Cohesion: 0.50
-Nodes (3): operation1, operation2, operations
+### Community 177 - "[teamId]/contract.generated.ts"
+Cohesion: 0.40
+Nodes (4): operation1, operation2, operation3, operations
 
 ### Community 179 - "[teamId]/users/contract.generated.ts"
 Cohesion: 0.50
 Nodes (3): operation1, operation2, operations
 
-### Community 180 - "annotations/contract.generated.ts"
+### Community 180 - "api/boards/contract.generated.ts"
 Cohesion: 0.50
 Nodes (3): operation1, operation2, operations
 
-### Community 181 - "saved/[replayId]/contract.generated.ts"
+### Community 181 - "api/links/contract.generated.ts"
 Cohesion: 0.50
 Nodes (3): operation1, operation2, operations
 
@@ -988,45 +990,41 @@ Nodes (3): SelectProps, TooltipProps, @umami/react-zen
 Cohesion: 0.67
 Nodes (3): repository, type, url
 
-### Community 202 - "App.tsx"
-Cohesion: 0.07
-Nodes (29): AdminSecurityPage(), metadata, metadata, UserEditForm(), UserHeader(), UserPage(), UserSettings(), UserTwoFactorSettings() (+21 more)
+### Community 202 - "UserTwoFactorSettings.tsx"
+Cohesion: 0.14
+Nodes (13): metadata, UserPage(), UserContext, UserProvider(), UserSettings(), UserTwoFactorSettings(), UserWebsites(), TeamTwoFactorSettings() (+5 more)
 
-### Community 210 - "websites/[websiteId]/route.ts"
-Cohesion: 0.08
-Nodes (42): DELETE(), GET(), POST(), GET(), POST(), POST(), metadata, WebsiteLayout() (+34 more)
+### Community 210 - "parseRequest"
+Cohesion: 0.12
+Nodes (32): GET(), POST(), GET(), POST(), GET(), POST(), GET(), POST() (+24 more)
 
 ### Community 219 - "useNavigation"
-Cohesion: 0.06
-Nodes (48): BoardCloneButton(), BoardDesignButton(), BoardEditButton(), BoardsDataTable(), BoardsTable(), CreateBoardPage(), LinkAddButton(), LinkEditButton() (+40 more)
-
-### Community 225 - "WebsiteChart.tsx"
-Cohesion: 0.29
-Nodes (7): ComparePage(), metadata, WebsiteChart(), useWebsiteAnnotationsQuery(), AnnotationRange, getAnnotationDateRangeValue(), DATE_FUNCTIONS
+Cohesion: 0.04
+Nodes (93): AdminNav(), AdminWebsitesTable(), BoardDesignButton(), BoardEditButton(), BoardShareDialog(), BoardEditPage(), metadata, BoardsDataTable() (+85 more)
 
 ### Community 228 - "RealtimePage.tsx"
 Cohesion: 0.13
-Nodes (20): BoardRealtimeChart(), BoardRealtimeMetricsBar(), metadata, RealtimeHeader(), RealtimePage(), RealtimePaths(), RealtimeReferrers(), useRealtimeQuery() (+12 more)
+Nodes (19): LinkPanels(), PixelPanels(), metadata, RealtimePage(), RealtimePaths(), RealtimeReferrers(), AttributionTable(), WebsitePanels() (+11 more)
 
 ## Knowledge Gaps
-- **1567 isolated node(s):** `name`, `description`, `keywords`, `website`, `repository` (+1562 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1909 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **34 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **1568 isolated node(s):** `name`, `description`, `keywords`, `website`, `repository` (+1563 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1911 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **37 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `useMessages()` connect `useMessages` to `useDateRange`, `hooks/index.ts`, `useMobile`, `boards.ts`, `Performance.tsx`, `MetricLabel.tsx`, `BreakdownPage.tsx`, `useDateParameters`, `svg/index.ts`, `boardComponentRegistry.tsx`, `Panel.tsx`, `SharePage.tsx`, `UpdateNotice.tsx`, `useTimezone`, `IconLabel.tsx`, `App.tsx`, `BoardEditForm.tsx`, `useLocale`, `useNavigation`, `date.ts`, `RealtimePage.tsx`, `BoardRevenueMetricsTable.tsx`, `Chart.tsx`, `SideNav.tsx`?**
-  _High betweenness centrality (0.059) - this node is a cross-community bridge._
-- **Why does `@umami/mcp` connect `mcp/route.ts` to `lib/auth.ts`, `package.json`?**
-  _High betweenness centrality (0.057) - this node is a cross-community bridge._
-- **Why does `defineOperation()` connect `operation.ts` to `[userId]/2fa/contract.generated.ts`, `[boardId]/contract.generated.ts`, `[websiteId]/analytics-schema.ts`, `[linkId]/contract.generated.ts`, `[shareId]/contract.generated.ts`, `[teamId]/users/[userId]/contract.generated.ts`, `api/users/[userId]/contract.generated.ts`, `[annotationId]/contract.generated.ts`, `[segmentId]/contract.generated.ts`, `api/teams/contract.generated.ts`, `segments/contract.generated.ts`, `[boardId]/shares/contract.generated.ts`, `dashboard/contract.generated.ts`, `status/contract.generated.ts`, `logout/contract.generated.ts`, `api/pixels/contract.generated.ts`, `[pixelId]/shares/contract.generated.ts`, `[teamId]/users/contract.generated.ts`, `annotations/contract.generated.ts`, `saved/[replayId]/contract.generated.ts`, `batch/contract.generated.ts`, `[websiteId]/shares/contract.generated.ts`, `password/contract.generated.ts`, `pixels/charts/contract.generated.ts`, `[teamId]/links/contract.generated.ts`, `send/contract.generated.ts`, `[slug]/contract.generated.ts`, `[teamId]/pixels/contract.generated.ts`, `[userId]/websites/contract.generated.ts`, `events/contract.generated.ts`, `series/contract.generated.ts`, `fields/contract.generated.ts`, `reset/contract.generated.ts`, `session-data/date-series/contract.generated.ts`, `event-data/properties/contract.generated.ts`, `expanded/contract.generated.ts`, `chart/contract.generated.ts`, `metrics/contract.generated.ts`, `session-data/numeric-stats/contract.generated.ts`, `session-data/property-series/contract.generated.ts`, `[sessionId]/properties/contract.generated.ts`, `lib/analytics-schema.ts`?**
-  _High betweenness centrality (0.036) - this node is a cross-community bridge._
+- **Why does `@umami/mcp` connect `mcp/route.ts` to `package.json`?**
+  _High betweenness centrality (0.056) - this node is a cross-community bridge._
+- **Why does `useMessages()` connect `useMessages` to `TwoFactorSetupModal.tsx`, `useLoginQuery`, `useApi`, `useMobile`, `boards.ts`, `MetricLabel.tsx`, `params.ts`, `useDateParameters`, `svg/index.ts`, `funnels/Funnel.tsx`, `Panel.tsx`, `SharePage.tsx`, `UpdateNotice.tsx`, `BoardViewHeader.tsx`, `useBoard`, `UserTwoFactorSettings.tsx`, `PropertyFilterRecord.tsx`, `app/layout.tsx`, `useLocale`, `BoardEditColumn.tsx`, `useNavigation`, `RealtimePage.tsx`, `BoardProvider.tsx`, `LoginTwoFactorPage.tsx`?**
+  _High betweenness centrality (0.055) - this node is a cross-community bridge._
+- **Why does `defineOperation()` connect `operation.ts` to `[userId]/2fa/contract.generated.ts`, `[boardId]/contract.generated.ts`, `[websiteId]/analytics-schema.ts`, `[linkId]/contract.generated.ts`, `[shareId]/contract.generated.ts`, `[teamId]/users/[userId]/contract.generated.ts`, `api/users/[userId]/contract.generated.ts`, `[annotationId]/contract.generated.ts`, `[segmentId]/contract.generated.ts`, `api/teams/contract.generated.ts`, `segments/contract.generated.ts`, `[boardId]/shares/contract.generated.ts`, `dashboard/contract.generated.ts`, `status/contract.generated.ts`, `[pixelId]/contract.generated.ts`, `[teamId]/contract.generated.ts`, `[teamId]/users/contract.generated.ts`, `api/boards/contract.generated.ts`, `api/links/contract.generated.ts`, `[websiteId]/shares/contract.generated.ts`, `2fa/verify/contract.generated.ts`, `admin/teams/contract.generated.ts`, `[teamId]/links/contract.generated.ts`, `sso/contract.generated.ts`, `auth/verify/contract.generated.ts`, `heartbeat/contract.generated.ts`, `[userId]/websites/contract.generated.ts`, `[websiteId]/contract.generated.ts`, `[userId]/teams/contract.generated.ts`, `event-data/contract.generated.ts`, `[eventId]/contract.generated.ts`, `event-data-pivot/array-series/contract.generated.ts`, `event-data-pivot/contract.generated.ts`, `expanded/contract.generated.ts`, `recorder/contract.generated.ts`, `sessions/contract.generated.ts`, `session-data/properties/contract.generated.ts`, `activity/contract.generated.ts`, `[sessionId]/properties/contract.generated.ts`, `lib/analytics-schema.ts`, `[sessionId]/replays/contract.generated.ts`, `transfer/contract.generated.ts`, `[websiteId]/values/contract.generated.ts`?**
+  _High betweenness centrality (0.035) - this node is a cross-community bridge._
 - **Are the 16 inferred relationships involving `parseRequest()` (e.g. with `status/route.test.ts` and `2fa/route.test.ts`) actually correct?**
   _`parseRequest()` has 16 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `name`, `description`, `keywords` to the rest of the system?**
-  _1567 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _1568 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `operation.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.01198483551424728 - nodes in this community are weakly interconnected._
-- **Should `parseRequest` be split into smaller, more focused modules?**
-  _Cohesion score 0.05756877954187371 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.01228878648233487 - nodes in this community are weakly interconnected._
+- **Should `json` be split into smaller, more focused modules?**
+  _Cohesion score 0.05761128876706766 - nodes in this community are weakly interconnected._

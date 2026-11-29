@@ -52,6 +52,7 @@ const canEnforceTwoFactorAuthForUserMock = vi.mocked(canEnforceTwoFactorAuthForU
 const isTwoFactorConfiguredMock = vi.mocked(isTwoFactorConfigured);
 const updateUserMock = vi.mocked(updateUser);
 const prismaMock = vi.mocked(prisma, true);
+const prismaMockTransaction = prismaMock.transaction as unknown as ReturnType<typeof vi.fn>;
 
 beforeEach(() => {
   parseRequestMock.mockReset();
@@ -63,7 +64,7 @@ beforeEach(() => {
   prismaMock.client.twoFactorBackupCode.deleteMany.mockReset();
   prismaMock.client.twoFactorOtpUsed.deleteMany.mockReset();
   prismaMock.client.twoFactorRateLimit.deleteMany.mockReset();
-  prismaMock.transaction.mockReset();
+  prismaMockTransaction.mockReset();
 
   parseRequestMock.mockResolvedValue({
     auth: {
@@ -153,7 +154,7 @@ test('DELETE clears the user 2FA configuration and related support tables', asyn
   prismaMock.client.twoFactorBackupCode.deleteMany.mockResolvedValue({ count: 8 } as any);
   prismaMock.client.twoFactorOtpUsed.deleteMany.mockResolvedValue({ count: 2 } as any);
   prismaMock.client.twoFactorRateLimit.deleteMany.mockResolvedValue({ count: 1 } as any);
-  prismaMock.transaction.mockImplementation(async operations => Promise.all(operations));
+  prismaMockTransaction.mockImplementation(async operations => Promise.all(operations));
 
   const response = await DELETE(
     new Request('http://localhost/api/admin/users/user-1/2fa', { method: 'DELETE' }),

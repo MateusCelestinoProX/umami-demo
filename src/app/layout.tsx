@@ -15,7 +15,7 @@ const inter = Inter({
   variable: '--font-inter',
 });
 
-export default function ({ children }) {
+export default function RootLayout({ children }) {
   if (process.env.DISABLE_UI) {
     return (
       <html>
