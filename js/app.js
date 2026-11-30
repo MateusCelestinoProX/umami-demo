@@ -28,125 +28,8 @@ export const SHADER_PRESETS = [
   { id: 'silk', name: 'Cyber Silk', badge: 'Tecido' },
 ];
 
-// Mock Multi-Websites Dataset
+// Mock Single E-Commerce Website Dataset (Showcase Demo)
 const MOCK_WEBSITES = [
-  {
-    id: 'nexus-ai',
-    name: 'Nexus AI Cloud Platform',
-    domain: 'saas.nexus-ai.dev',
-    baseViews: 248930,
-    baseVisitors: 68410,
-    baseVisits: 94220,
-    bounceRate: 31.4,
-    avgDurationSec: 228,
-    activeUsers: 142,
-    pages: [
-      { path: '/dashboard', label: 'Painel Central', count: 64280, pct: 25.8 },
-      { path: '/features/ai-agents', label: 'Agentes Autônomos AI', count: 48910, pct: 19.6 },
-      { path: '/pricing', label: 'Planos & Assinaturas', count: 35120, pct: 14.1 },
-      { path: '/docs/api/quickstart', label: 'Documentação da API', count: 28400, pct: 11.4 },
-      { path: '/features/telemetry', label: 'Telemetria em Tempo Real', count: 21850, pct: 8.8 },
-      { path: '/blog/zero-trust-architecture', label: 'Blog: Zero-Trust Sec', count: 18230, pct: 7.3 },
-      { path: '/changelog/v3-release', label: 'Changelog Oficial v3', count: 14920, pct: 6.0 },
-      { path: '/enterprise/security-audit', label: 'Auditoria de Segurança', count: 12100, pct: 4.9 },
-    ],
-    referrers: [
-      { domain: 'google.com', label: 'Busca Orgânica Google', count: 74200, pct: 29.8, icon: '🔍' },
-      { domain: 'github.com', label: 'Repositórios & Releases', count: 52140, pct: 20.9, icon: '🐙' },
-      { domain: 'x.com', label: 'X / Twitter Comunidade', count: 36800, pct: 14.8, icon: '🐦' },
-      { domain: 'news.ycombinator.com', label: 'Hacker News Frontpage', count: 28900, pct: 11.6, icon: '🔶' },
-      { domain: 'producthunt.com', label: 'Lançamento Product Hunt', count: 19400, pct: 7.8, icon: '🚀' },
-      { domain: 'linkedin.com', label: 'LinkedIn Pro Networks', count: 14500, pct: 5.8, icon: '💼' },
-      { domain: 'direct', label: 'Tráfego Direto & Bookmarks', count: 13800, pct: 5.5, icon: '🔗' },
-    ],
-    browsers: [
-      { name: 'Chrome', count: 136800, pct: 55.0, icon: '🌐' },
-      { name: 'Safari', count: 57200, pct: 23.0, icon: '🧭' },
-      { name: 'Firefox', count: 29800, pct: 12.0, icon: '🦊' },
-      { name: 'Edge', count: 17400, pct: 7.0, icon: '🌊' },
-      { name: 'Brave', count: 7730, pct: 3.0, icon: '🦁' },
-    ],
-    os: [
-      { name: 'macOS', count: 114500, pct: 46.0, icon: '🍎' },
-      { name: 'Windows', count: 79600, pct: 32.0, icon: '🪟' },
-      { name: 'Linux', count: 34800, pct: 14.0, icon: '🐧' },
-      { name: 'iOS', count: 12400, pct: 5.0, icon: '📱' },
-      { name: 'Android', count: 7630, pct: 3.0, icon: '🤖' },
-    ],
-    devices: [
-      { name: 'Desktop / Laptop', count: 194160, pct: 78.0, icon: '💻' },
-      { name: 'Smartphone', count: 47290, pct: 19.0, icon: '📱' },
-      { name: 'Tablet / iPad', count: 7480, pct: 3.0, icon: '📟' },
-    ],
-    countries: [
-      { name: 'Brasil', code: 'BR', flag: '🇧🇷', count: 94500, pct: 38.0 },
-      { name: 'Estados Unidos', code: 'US', flag: '🇺🇸', count: 72100, pct: 29.0 },
-      { name: 'Alemanha', code: 'DE', flag: '🇩🇪', count: 24800, pct: 10.0 },
-      { name: 'Reino Unido', code: 'GB', flag: '🇬🇧', count: 19900, pct: 8.0 },
-      { name: 'Portugal', code: 'PT', flag: '🇵🇹', count: 14900, pct: 6.0 },
-      { name: 'França', code: 'FR', flag: '🇫🇷', count: 12400, pct: 5.0 },
-      { name: 'Japão', code: 'JP', flag: '🇯🇵', count: 9900, pct: 4.0 },
-    ],
-    events: [
-      { name: 'click_signup', count: 14200, users: 11840, rate: '5.7/min', last: 'Há 12s' },
-      { name: 'view_pricing', count: 48900, users: 38100, rate: '19.4/min', last: 'Há 4s' },
-      { name: 'checkout_completed', count: 3840, users: 3810, rate: '1.5/min', last: 'Há 45s' },
-      { name: 'export_csv', count: 940, users: 780, rate: '0.4/min', last: 'Há 3 min' },
-      { name: 'api_token_created', count: 2150, users: 1920, rate: '0.9/min', last: 'Há 1 min' },
-    ],
-    sessions: [
-      { id: 'ses_94a281', user: 'User #9421', geo: '🇧🇷 São Paulo', platform: 'macOS · Chrome 132', device: 'Desktop', pages: 8, duration: '4m 12s', time: 'Há 2 min' },
-      { id: 'ses_94a280', user: 'User #9420', geo: '🇺🇸 Ashburn', platform: 'Windows 11 · Edge', device: 'Desktop', pages: 4, duration: '1m 45s', time: 'Há 4 min' },
-      { id: 'ses_94a279', user: 'User #9419', geo: '🇩🇪 Frankfurt', platform: 'Linux · Firefox', device: 'Desktop', pages: 12, duration: '8m 20s', time: 'Há 7 min' },
-      { id: 'ses_94a278', user: 'User #9418', geo: '🇧🇷 Rio de Janeiro', platform: 'iOS · Safari', device: 'Mobile', pages: 3, duration: '58s', time: 'Há 11 min' },
-      { id: 'ses_94a277', user: 'User #9417', geo: '🇯🇵 Tóquio', platform: 'macOS · Safari', device: 'Desktop', pages: 6, duration: '3m 10s', time: 'Há 14 min' },
-    ],
-    funnel: [
-      { step: 1, name: 'Página Inicial / Landing', count: 248930, pct: 100, dropPct: 0, avgTime: '-' },
-      { step: 2, name: 'Página de Preços (/pricing)', count: 105546, pct: 42.4, dropPct: 57.6, avgTime: '42s' },
-      { step: 3, name: 'Início de Cadastro (/signup)', count: 46300, pct: 18.6, dropPct: 56.1, avgTime: '1m 15s' },
-      { step: 4, name: 'Configuração da Conta (/setup)', count: 24395, pct: 9.8, dropPct: 47.3, avgTime: '2m 10s' },
-      { step: 5, name: 'Conversão / Checkout Pago', count: 12944, pct: 5.2, dropPct: 46.9, avgTime: '3m 40s' },
-    ],
-    replays: [
-      { id: 'rep_94a28f', sessionId: 'ses_94a281', geo: '🇧🇷 São Paulo', device: 'macOS / Chrome', duration: '2m 18s', events: 42, path: '/pricing ➔ /signup' },
-      { id: 'rep_94a28e', sessionId: 'ses_94a280', geo: '🇺🇸 Virgínia', device: 'Win 11 / Edge', duration: '1m 45s', events: 28, path: '/docs ➔ /api' },
-      { id: 'rep_94a28d', sessionId: 'ses_94a279', geo: '🇩🇪 Frankfurt', device: 'Linux / Firefox', duration: '4m 30s', events: 76, path: '/features ➔ /demo' },
-      { id: 'rep_94a28c', sessionId: 'ses_94a278', geo: '🇧🇷 Rio de Janeiro', device: 'iPhone / Safari', duration: '1m 02s', events: 19, path: '/changelog' },
-    ],
-    goals: [
-      { name: 'Assinatura Enterprise Pro', current: 1540, target: 2000, pct: 77.0, convRate: '3.8%', value: 'R$ 754.600' },
-      { name: 'Ativação de Token MCP / API', current: 4210, target: 5000, pct: 84.2, convRate: '10.4%', value: 'R$ 421.000' },
-      { name: 'Download Whitepaper de Segurança', current: 9150, target: 10000, pct: 91.5, convRate: '22.6%', value: '-' },
-    ],
-    utm: [
-      { source: 'google', medium: 'cpc', campaign: 'saas_growth_q4', visitors: 34200, views: 118400, conv: 1420, convRate: '4.15%' },
-      { source: 'newsletter', medium: 'email', campaign: 'weekly_digest_48', visitors: 18900, views: 64200, conv: 980, convRate: '5.18%' },
-      { source: 'twitter', medium: 'social', campaign: 'v3_launch', visitors: 14800, views: 42100, conv: 540, convRate: '3.64%' },
-      { source: 'linkedin', medium: 'paid', campaign: 'enterprise_decision_makers', visitors: 9400, views: 28400, conv: 410, convRate: '4.36%' },
-    ],
-    attribution: [
-      { channel: 'Google Search Orgânico', first: 42.5, last: 31.8, linear: 37.1, visitors: 74200 },
-      { channel: 'Meta Ads / Social', first: 28.4, last: 36.2, linear: 32.3, visitors: 48900 },
-      { channel: 'GitHub Releases & Docs', first: 16.2, last: 18.5, linear: 17.3, visitors: 28400 },
-      { channel: 'Email Newsletter', first: 8.1, last: 11.4, linear: 9.8, visitors: 14200 },
-      { channel: 'Tráfego Direto & Bookmarks', first: 4.8, last: 2.1, linear: 3.5, visitors: 6200 },
-    ],
-    links: [
-      { slug: 'umami.sh/nexus-launch', target: 'https://nexus-ai.dev/signup?ref=hn', clicks: 18490, unique: 14210, created: '2026-11-12' },
-      { slug: 'umami.sh/enterprise-deck', target: 'https://nexus-ai.dev/enterprise/whitepaper.pdf', clicks: 8420, unique: 6910, created: '2026-11-18' },
-      { slug: 'umami.sh/docs-mcp', target: 'https://nexus-ai.dev/docs/mcp-server', clicks: 5210, unique: 4180, created: '2026-11-22' },
-    ],
-    pixels: [
-      { name: 'Email Boas-Vindas Onboarding', code: 'https://umami-demo-omega.vercel.app/pixel/pxl_welcome.gif', fires: 34820, unique: 28140, rate: '80.8%' },
-      { name: 'Campanha Black Friday 2026', code: 'https://umami-demo-omega.vercel.app/pixel/pxl_bf2026.gif', fires: 84200, unique: 58910, rate: '69.9%' },
-    ],
-    teams: [
-      { name: 'Mateus Celestino', email: '202405039459@alunos.estacio.br', role: 'Proprietário (Owner)', status: 'Ativo', avatar: 'MC' },
-      { name: 'Engenharia de Telemetria', email: 'telemetry@mcp-os.cloud', role: 'Administrador', status: 'Ativo', avatar: 'ET' },
-      { name: 'Analista de Crescimento', email: 'growth@nexus-ai.dev', role: 'Analista', status: 'Ativo', avatar: 'AC' },
-    ]
-  },
   {
     id: 'quantum-commerce',
     name: 'Quantum Commerce Engine',
@@ -158,50 +41,104 @@ const MOCK_WEBSITES = [
     avgDurationSec: 285,
     activeUsers: 348,
     pages: [
-      { path: '/shop/featured', label: 'Catálogo de Produtos', count: 122400, pct: 32.0 },
+      { path: '/shop/featured', label: 'Catálogo de Produtos em Destaque', count: 122400, pct: 32.0 },
       { path: '/cart', label: 'Carrinho de Compras', count: 76500, pct: 20.0 },
-      { path: '/checkout/instant', label: 'Checkout One-Click', count: 57360, pct: 15.0 },
-      { path: '/deals/black-edition', label: 'Ofertas Limitadas', count: 45880, pct: 12.0 },
+      { path: '/checkout/instant', label: 'Checkout One-Click Seguro', count: 57360, pct: 15.0 },
+      { path: '/deals/black-edition', label: 'Ofertas Limitadas Black Edition', count: 45880, pct: 12.0 },
+      { path: '/order/confirmed', label: 'Pedido Confirmado / Sucesso', count: 38240, pct: 10.0 },
+      { path: '/lookbook/summer-2026', label: 'Lookbook Verão 2026', count: 26760, pct: 7.0 },
+      { path: '/support/tracking', label: 'Rastreamento de Pedido', count: 15260, pct: 4.0 },
     ],
     referrers: [
       { domain: 'instagram.com', label: 'Instagram Ads & Reels', count: 133840, pct: 35.0, icon: '📸' },
-      { domain: 'google.com', label: 'Google Shopping', count: 107072, pct: 28.0, icon: '🔍' },
+      { domain: 'google.com', label: 'Google Shopping & PMax', count: 107072, pct: 28.0, icon: '🔍' },
       { domain: 'tiktok.com', label: 'TikTok Creator Links', count: 68832, pct: 18.0, icon: '🎵' },
+      { domain: 'x.com', label: 'X / Twitter Comunidade', count: 42084, pct: 11.0, icon: '🐦' },
+      { domain: 'direct', label: 'Tráfego Direto & App Mobile', count: 30592, pct: 8.0, icon: '🔗' },
     ],
     browsers: [
       { name: 'Safari Mobile', count: 172080, pct: 45.0, icon: '🧭' },
       { name: 'Chrome', count: 152960, pct: 40.0, icon: '🌐' },
+      { name: 'Firefox', count: 38240, pct: 10.0, icon: '🦊' },
+      { name: 'Edge', count: 19120, pct: 5.0, icon: '🌊' },
     ],
     os: [
       { name: 'iOS', count: 191200, pct: 50.0, icon: '📱' },
       { name: 'Android', count: 95600, pct: 25.0, icon: '🤖' },
+      { name: 'macOS', count: 57360, pct: 15.0, icon: '🍎' },
+      { name: 'Windows', count: 38240, pct: 10.0, icon: '🪟' },
     ],
     devices: [
-      { name: 'Smartphone', count: 286800, pct: 75.0, icon: '📱' },
-      { name: 'Desktop', count: 95600, pct: 25.0, icon: '💻' },
+      { name: 'Smartphone / Mobile', count: 3212160, pct: 75.0, icon: '📱' },
+      { name: 'Desktop / Laptop', count: 856576, pct: 20.0, icon: '💻' },
+      { name: 'Tablet / iPad', count: 214144, pct: 5.0, icon: '📟' },
     ],
     countries: [
       { name: 'Estados Unidos', code: 'US', flag: '🇺🇸', count: 152960, pct: 40.0 },
       { name: 'Brasil', code: 'BR', flag: '🇧🇷', count: 76480, pct: 20.0 },
+      { name: 'Reino Unido', code: 'GB', flag: '🇬🇧', count: 57360, pct: 15.0 },
+      { name: 'Alemanha', code: 'DE', flag: '🇩🇪', count: 38240, pct: 10.0 },
+      { name: 'Austrália', code: 'AU', flag: '🇦🇺', count: 30592, pct: 8.0 },
+      { name: 'França', code: 'FR', flag: '🇫🇷', count: 26760, pct: 7.0 },
     ],
     events: [
-      { name: 'add_to_cart', count: 76500, users: 58200, rate: '45.2/min', last: 'Há 2s' },
-      { name: 'purchase_success', count: 28400, users: 28100, rate: '18.1/min', last: 'Há 8s' },
+      { name: 'view_item', count: 3420100, users: 1150000, rate: '2.150/min', last: 'Há 1s' },
+      { name: 'add_to_cart', count: 1284864, users: 842000, rate: '840/min', last: 'Há 3s' },
+      { name: 'remove_from_cart', count: 142300, users: 95000, rate: '95/min', last: 'Há 14s' },
+      { name: 'initiate_checkout', count: 642432, users: 580000, rate: '420/min', last: 'Há 2s' },
+      { name: 'apply_coupon', count: 310200, users: 290000, rate: '190/min', last: 'Há 6s' },
+      { name: 'purchase_completed', count: 342630, users: 342000, rate: '215/min', last: 'Há 4s' },
     ],
-    sessions: [],
+    sessions: [
+      { id: 'ses_ecom_9182', user: 'Cliente #10482', geo: '🇧🇷 São Paulo', platform: 'iOS · Safari Mobile', device: 'Mobile', pages: 9, duration: '5m 12s', time: 'Há 1 min' },
+      { id: 'ses_ecom_9181', user: 'Cliente #10481', geo: '🇺🇸 Nova York', platform: 'macOS · Chrome 132', device: 'Desktop', pages: 6, duration: '3m 45s', time: 'Há 3 min' },
+      { id: 'ses_ecom_9180', user: 'Cliente #10480', geo: '🇬🇧 Londres', platform: 'iOS · Safari Mobile', device: 'Mobile', pages: 12, duration: '6m 20s', time: 'Há 5 min' },
+      { id: 'ses_ecom_9179', user: 'Cliente #10479', geo: '🇩🇪 Berlim', platform: 'Android · Chrome Mobile', device: 'Mobile', pages: 4, duration: '2m 10s', time: 'Há 8 min' },
+      { id: 'ses_ecom_9178', user: 'Cliente #10478', geo: '🇧🇷 Belo Horizonte', platform: 'Windows 11 · Edge', device: 'Desktop', pages: 7, duration: '4m 30s', time: 'Há 12 min' },
+    ],
     funnel: [
-      { step: 1, name: 'Visualização de Produto', count: 4282880, pct: 100, dropPct: 0, avgTime: '-' },
-      { step: 2, name: 'Adição ao Carrinho', count: 1284864, pct: 30.0, dropPct: 70.0, avgTime: '35s' },
-      { step: 3, name: 'Início de Checkout', count: 642432, pct: 15.0, dropPct: 50.0, avgTime: '1m 05s' },
-      { step: 4, name: 'Pagamento Concluído', count: 342630, pct: 8.0, dropPct: 46.6, avgTime: '2m 15s' },
+      { step: 1, name: 'Visualização de Vitrine (/shop/featured)', count: 4282880, pct: 100, dropPct: 0, avgTime: '-' },
+      { step: 2, name: 'Adição ao Carrinho (/cart)', count: 1284864, pct: 30.0, dropPct: 70.0, avgTime: '35s' },
+      { step: 3, name: 'Início de Checkout (/checkout/instant)', count: 642432, pct: 15.0, dropPct: 50.0, avgTime: '1m 05s' },
+      { step: 4, name: 'Pagamento Confirmado (/order/confirmed)', count: 342630, pct: 8.0, dropPct: 46.6, avgTime: '2m 15s' },
     ],
-    replays: [],
-    goals: [],
-    utm: [],
-    attribution: [],
-    links: [],
-    pixels: [],
-    teams: []
+    replays: [
+      { id: 'rep_ecom_01', sessionId: 'ses_ecom_9182', geo: '🇧🇷 São Paulo', device: 'iPhone 16 / Safari Mobile', duration: '2m 18s', events: 42, path: '/shop/featured ➔ /cart ➔ /order/confirmed' },
+      { id: 'rep_ecom_02', sessionId: 'ses_ecom_9181', geo: '🇺🇸 Nova York', device: 'macOS / Chrome', duration: '1m 45s', events: 28, path: '/deals/black-edition ➔ /cart' },
+      { id: 'rep_ecom_03', sessionId: 'ses_ecom_9180', geo: '🇬🇧 Londres', device: 'iPhone / Safari', duration: '3m 12s', events: 56, path: '/shop/featured ➔ /lookbook/summer-2026' },
+      { id: 'rep_ecom_04', sessionId: 'ses_ecom_9179', geo: '🇩🇪 Berlim', device: 'Galaxy S24 / Chrome', duration: '1m 05s', events: 19, path: '/support/tracking' },
+    ],
+    goals: [
+      { name: 'Compra Finalizada (Checkout)', current: 342630, target: 350000, pct: 97.8, convRate: '8.0%', value: 'R$ 14.892.400' },
+      { name: 'Adição ao Carrinho', current: 1284864, target: 1300000, pct: 98.8, convRate: '30.0%', value: 'R$ 38.410.000' },
+      { name: 'Ticket Alto (> R$ 400)', current: 198400, target: 200000, pct: 99.2, convRate: '4.6%', value: 'R$ 8.928.000' },
+    ],
+    utm: [
+      { source: 'instagram', medium: 'reels_ad', campaign: 'summer_drop_2026', visitors: 133840, views: 428200, conv: 14280, convRate: '10.66%' },
+      { source: 'google', medium: 'shopping', campaign: 'smart_pmax_brazil', visitors: 107072, views: 342600, conv: 9850, convRate: '9.19%' },
+      { source: 'tiktok', medium: 'spark_ads', campaign: 'viral_sneaker_v2', visitors: 68832, views: 198400, conv: 5420, convRate: '7.87%' },
+      { source: 'klaviyo', medium: 'abandoned_cart', campaign: 'flow_recovery_v3', visitors: 42084, views: 112500, conv: 4890, convRate: '11.61%' },
+    ],
+    attribution: [
+      { channel: 'Instagram & TikTok Ads', first: 48.2, last: 38.5, linear: 42.4, visitors: 133840 },
+      { channel: 'Google Shopping (PMax)', first: 28.6, last: 35.1, linear: 31.8, visitors: 107072 },
+      { channel: 'Email Marketing (Klaviyo)', first: 5.4, last: 14.8, linear: 11.2, visitors: 42084 },
+      { channel: 'Tráfego Direto & App Mobile', first: 17.8, last: 11.6, linear: 14.6, visitors: 30592 },
+    ],
+    links: [
+      { slug: 'umami.sh/quantum-drop', target: 'https://store.quantum-engine.com/deals/black-edition', clicks: 142890, unique: 98410, created: '2026-11-20' },
+      { slug: 'umami.sh/reels-promo', target: 'https://store.quantum-engine.com/shop/featured?utm_source=instagram', clicks: 84320, unique: 64910, created: '2026-11-22' },
+      { slug: 'umami.sh/summer-look', target: 'https://store.quantum-engine.com/lookbook/summer-2026', clicks: 38210, unique: 29180, created: '2026-11-25' },
+    ],
+    pixels: [
+      { name: 'Pixel Email Confirmação de Pedido', code: 'https://umami-demo-omega.vercel.app/pixel/ecom_order.gif', fires: 342630, unique: 318420, rate: '92.9%' },
+      { name: 'Pixel Newsletter Carrinho Abandonado', code: 'https://umami-demo-omega.vercel.app/pixel/ecom_abandon.gif', fires: 184200, unique: 142910, rate: '77.5%' },
+    ],
+    teams: [
+      { name: 'Mateus Celestino', email: '202405039459@alunos.estacio.br', role: 'Proprietário (Owner)', status: 'Ativo', avatar: 'MC' },
+      { name: 'Gerência de E-commerce', email: 'ecommerce@quantum-store.com', role: 'Administrador', status: 'Ativo', avatar: 'GE' },
+      { name: 'Marketing de Performance', email: 'traffic@quantum-store.com', role: 'Analista', status: 'Ativo', avatar: 'MP' },
+    ]
   }
 ];
 
@@ -1109,7 +1046,7 @@ export class UmamiDemoApp {
     const badge = document.getElementById('replay-id-badge');
     const urlBar = document.getElementById('replay-current-url');
     if (badge) badge.textContent = `REPLAY: ${replay.id}`;
-    if (urlBar) urlBar.textContent = `https://${this.site.domain}/pricing`;
+    if (urlBar) urlBar.textContent = `https://${this.site.domain}/shop/featured`;
     if (modal) modal.classList.add('active');
 
     this.replayProgress = 0;
