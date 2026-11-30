@@ -223,6 +223,10 @@ export class UmamiDemoApp {
   }
 
   init() {
+    const appShell = document.getElementById('app-shell');
+    if (appShell) appShell.classList.add('revealed', 'visible');
+    document.body.classList.add('revealed', 'visible');
+
     this.setupBootSequence();
     this.setupNavigation();
     this.setupEntitySwitcher();
@@ -1263,12 +1267,12 @@ export class UmamiDemoApp {
     const ctx = canvas.getContext('2d');
     const dpr = window.devicePixelRatio || 1;
     const rect = canvas.getBoundingClientRect();
-    canvas.width = rect.width * dpr;
-    canvas.height = rect.height * dpr;
-    ctx.scale(dpr, dpr);
-
     const w = rect.width;
     const h = rect.height;
+    if (w <= 0 || h <= 0) return;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    ctx.scale(dpr, dpr);
     ctx.clearRect(0, 0, w, h);
 
     const points = [
