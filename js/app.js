@@ -617,7 +617,7 @@ export class UmamiDemoApp {
       const row = document.createElement('div');
       row.className = 'data-row';
       row.innerHTML = `
-        <div class="data-label-group"><span class="data-icon" style="color:#a78bfa;">⚡</span><span class="data-label mono">${e.name}</span></div>
+        <div class="data-label-group"><span class="data-icon" style="color:#38bdf8;">⚡</span><span class="data-label mono">${e.name}</span></div>
         <div class="data-value-group"><span>${e.count.toLocaleString('pt-BR')}</span><span class="data-pct" style="color:#34d399;">${e.rate}</span></div>
       `;
       container.appendChild(row);
@@ -667,7 +667,7 @@ export class UmamiDemoApp {
       tr.innerHTML = `
         <td>
           <div style="display:flex; align-items:center; gap:8px;">
-            <div style="width:28px; height:28px; border-radius:50%; background:#a78bfa; color:#000; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:11px;">${s.user.charAt(0)}</div>
+            <div style="width:28px; height:28px; border-radius:50%; background:#38bdf8; color:#000; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:11px;">${s.user.charAt(0)}</div>
             <div>
               <div style="font-weight:600; color:#fff;">${s.user}</div>
               <div class="mono" style="font-size:10px; color:var(--text-tertiary);">${s.id}</div>
@@ -785,7 +785,7 @@ export class UmamiDemoApp {
         </td>
         <td>${g.current.toLocaleString('pt-BR')} / ${g.target.toLocaleString('pt-BR')} (${g.pct}%)</td>
         <td class="mono" style="color:#34d399;">${g.convRate}</td>
-        <td class="mono" style="font-weight:700; color:#a78bfa;">${g.value}</td>
+        <td class="mono" style="font-weight:700; color:#38bdf8;">${g.value}</td>
       `;
       tbody.appendChild(tr);
     });
@@ -811,7 +811,7 @@ export class UmamiDemoApp {
         <div class="glass-panel" style="flex:1; padding:18px; min-width:260px;">
           <div style="font-size:11px; color:var(--text-tertiary); text-transform:uppercase; margin-bottom:8px;">Etapa 3: Conversão Final</div>
           <div style="font-weight:700; color:#fff; font-size:15px;" class="mono">/signup ➔ Checkout</div>
-          <div style="font-size:12px; color:#a78bfa; margin-top:4px;">12.944 pagamentos aprovados</div>
+          <div style="font-size:12px; color:#38bdf8; margin-top:4px;">12.944 pagamentos aprovados</div>
         </div>
       </div>
     `;
@@ -855,7 +855,7 @@ export class UmamiDemoApp {
       tr.innerHTML = `
         <td style="font-weight:600; color:#fff;">${a.channel}</td>
         <td class="mono" style="color:#38bdf8;">${a.first}%</td>
-        <td class="mono" style="color:#a78bfa;">${a.last}%</td>
+        <td class="mono" style="color:#38bdf8;">${a.last}%</td>
         <td class="mono" style="color:#34d399;">${a.linear}%</td>
         <td>${a.visitors.toLocaleString('pt-BR')}</td>
       `;
@@ -888,7 +888,7 @@ export class UmamiDemoApp {
       const tr = document.createElement('tr');
       tr.innerHTML = `
         <td style="font-weight:700; color:#fff;">${p.name}</td>
-        <td><code class="mono" style="font-size:10px; color:#a78bfa;">${p.code}</code></td>
+        <td><code class="mono" style="font-size:10px; color:#38bdf8;">${p.code}</code></td>
         <td>${p.fires.toLocaleString('pt-BR')}</td>
         <td>${p.unique.toLocaleString('pt-BR')}</td>
         <td class="mono" style="font-weight:700; color:#34d399;">${p.rate}</td>
@@ -1072,7 +1072,7 @@ export class UmamiDemoApp {
     events.forEach((ev, i) => {
       const item = document.createElement('div');
       item.className = `replay-log-item ${i === 0 ? 'active' : ''}`;
-      item.innerHTML = `<span class="mono" style="color:#a78bfa;">${ev.time}</span> <span>${ev.text}</span>`;
+      item.innerHTML = `<span class="mono" style="color:#38bdf8;">${ev.time}</span> <span>${ev.text}</span>`;
       container.appendChild(item);
     });
   }
@@ -1150,19 +1150,19 @@ export class UmamiDemoApp {
     if (timeline) {
       timeline.innerHTML = `
         <div style="display:flex; gap:12px; align-items:flex-start; font-size:12px;">
-          <span class="mono" style="color:#a78bfa;">12:04:10</span>
+          <span class="mono" style="color:#38bdf8;">12:04:10</span>
           <div><span style="font-weight:600; color:#fff;">Entrada na aplicação:</span> <span class="mono" style="color:#38bdf8;">/</span></div>
         </div>
         <div style="display:flex; gap:12px; align-items:flex-start; font-size:12px;">
-          <span class="mono" style="color:#a78bfa;">12:04:35</span>
+          <span class="mono" style="color:#38bdf8;">12:04:35</span>
           <div><span style="font-weight:600; color:#fff;">Navegação para página de planos:</span> <span class="mono" style="color:#38bdf8;">/pricing</span></div>
         </div>
         <div style="display:flex; gap:12px; align-items:flex-start; font-size:12px;">
-          <span class="mono" style="color:#a78bfa;">12:05:12</span>
+          <span class="mono" style="color:#38bdf8;">12:05:12</span>
           <div><span style="font-weight:600; color:#fff;">Disparo de evento customizado:</span> <span class="mono" style="color:#34d399;">click_signup</span></div>
         </div>
         <div style="display:flex; gap:12px; align-items:flex-start; font-size:12px;">
-          <span class="mono" style="color:#a78bfa;">12:08:22</span>
+          <span class="mono" style="color:#38bdf8;">12:08:22</span>
           <div><span style="font-weight:600; color:#fff;">Sessão finalizada com sucesso.</span></div>
         </div>
       `;
@@ -1252,7 +1252,7 @@ export class UmamiDemoApp {
       if (idx === 0) ctx.moveTo(x, y);
       else ctx.lineTo(x, y);
     });
-    ctx.strokeStyle = '#a78bfa';
+    ctx.strokeStyle = '#ffffff';
     ctx.lineWidth = 2.5;
     ctx.stroke();
   }
