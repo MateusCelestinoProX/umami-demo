@@ -136,11 +136,14 @@ html, body {
   transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.65s;
 }
 
-.demo-splash-overlay.hidden {
-  opacity: 0;
-  visibility: hidden;
-  transform: scale(1.04);
-  pointer-events: none;
+.demo-splash-overlay.hidden,
+.demo-splash-overlay.fade-out,
+.demo-splash-overlay.dismissed {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transform: scale(1.04) !important;
+  pointer-events: none !important;
+  display: none !important;
 }
 
 .demo-splash-content {

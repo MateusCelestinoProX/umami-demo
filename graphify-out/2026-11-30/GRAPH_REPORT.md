@@ -1,13 +1,18 @@
-# Graph Report - umami-demo  (2026-11-10)
+# Graph Report - umami-demo  (2026-11-30)
 
 ## Corpus Check
-- 5 files · ~53,508 words
+- 5 files · ~57,327 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 667 nodes · 1316 edges · 32 communities (22 shown, 9 thin omitted)
-- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 33 edges (avg confidence: 0.85)
+- 685 nodes · 1371 edges · 30 communities (23 shown, 7 thin omitted)
+- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 33 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
+
+## Graph Freshness
+- Built from commit: `215ce844`
+- Run `git rev-parse HEAD` and compare to check if the graph is stale.
+- Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - webgl-backgrounds.js
@@ -15,21 +20,20 @@
 - q
 - U
 - ar
-- W
+- zt
 - UmamiDemoApp
 - ks
 - pt
-- it
+- W
 - .z
 - ke
 - tn
-- .update
+- j
 - V
 - .intersectMeshes
 - le
 - sr
 - .addAttribute
-- Ot
 - .sub
 - .copy
 - Umami Analytics // Portfolio Demo Edition
@@ -44,32 +48,32 @@
 
 ## God Nodes (most connected - your core abstractions)
 1. `_` - 208 edges
-2. `requestAnimationFrame()` - 42 edges
-3. `U` - 35 edges
-4. `V` - 33 edges
-5. `getOptimizedDPR()` - 31 edges
-6. `UmamiDemoApp` - 30 edges
+2. `UmamiDemoApp` - 48 edges
+3. `requestAnimationFrame()` - 42 edges
+4. `U` - 35 edges
+5. `V` - 33 edges
+6. `getOptimizedDPR()` - 31 edges
 7. `resize()` - 29 edges
 8. `ks` - 25 edges
 9. `tn` - 23 edges
 10. `W` - 19 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `j()` --indirect_call--> `v()`  [INFERRED]
-  js/ogl.js → js/ogl.js  _Bridges community 17 → community 11_
 - `he()` --calls--> `_`  [EXTRACTED]
   js/ogl.js → js/ogl.js  _Bridges community 1 → community 21_
 - `ke` --calls--> `_`  [EXTRACTED]
   js/ogl.js → js/ogl.js  _Bridges community 1 → community 11_
 - `sr()` --calls--> `_`  [EXTRACTED]
   js/ogl.js → js/ogl.js  _Bridges community 1 → community 17_
+- `R()` --calls--> `_`  [EXTRACTED]
+  js/ogl.js → js/ogl.js  _Bridges community 1 → community 13_
 - `zs` --calls--> `le()`  [EXTRACTED]
   js/ogl.js → js/ogl.js  _Bridges community 16 → community 24_
 
 ## Import Cycles
 - None detected.
 
-## Communities (32 total, 9 thin omitted)
+## Communities (30 total, 7 thin omitted)
 
 ### Community 0 - "webgl-backgrounds.js"
 Cohesion: 0.06
@@ -91,12 +95,12 @@ Nodes (16): ai(), ci(), di(), gi(), hi(), ii(), li(), mi() (+8 more)
 Cohesion: 0.09
 Nodes (7): ar, dr(), kt(), mr, pr(), Ut(), yr
 
-### Community 5 - "W"
-Cohesion: 0.07
-Nodes (15): be(), gt, Ie(), Ne(), on, or, pn, rn (+7 more)
+### Community 5 - "zt"
+Cohesion: 0.11
+Nodes (11): be(), gt, Ie(), Ne(), nn(), or, rn, l() (+3 more)
 
 ### Community 6 - "UmamiDemoApp"
-Cohesion: 0.12
+Cohesion: 0.09
 Nodes (3): MOCK_WEBSITES, SHADER_PRESETS, UmamiDemoApp
 
 ### Community 7 - "ks"
@@ -105,39 +109,43 @@ Nodes (3): ge(), ks, me()
 
 ### Community 8 - "pt"
 Cohesion: 0.07
-Nodes (9): bi(), en, _i(), pt, Se(), Si(), sn, Ti() (+1 more)
+Nodes (10): bi(), en, _i(), pt, Se(), Si(), sn, Ti() (+2 more)
 
-### Community 9 - "it"
-Cohesion: 0.14
-Nodes (3): Ds(), it, St
+### Community 9 - "W"
+Cohesion: 0.07
+Nodes (10): Ds(), Fs(), it, on, pn, rr, St, un (+2 more)
 
 ### Community 10 - ".z"
-Cohesion: 0.08
-Nodes (4): Gs(), Hs(), qs(), Xs()
+Cohesion: 0.06
+Nodes (7): cs, Gs(), Hs(), is, qs(), Xs(), Ys()
 
 ### Community 11 - "ke"
-Cohesion: 0.11
-Nodes (11): er, fr(), A(), E(), m(), v(), ke, tr (+3 more)
+Cohesion: 0.15
+Nodes (4): er, ke, we(), xe()
 
-### Community 13 - ".update"
-Cohesion: 0.13
-Nodes (5): cs, Fs(), is, rr, Ys()
+### Community 12 - "tn"
+Cohesion: 0.15
+Nodes (6): fr(), A(), E(), m(), ns(), tn
+
+### Community 13 - "j"
+Cohesion: 0.33
+Nodes (4): v(), j(), tr, R()
 
 ### Community 14 - "V"
-Cohesion: 0.10
+Cohesion: 0.09
 Nodes (3): De(), qi(), V
 
 ### Community 15 - ".intersectMeshes"
-Cohesion: 0.20
+Cohesion: 0.18
 Nodes (3): cr, Ee(), ki()
 
 ### Community 17 - "sr"
 Cohesion: 0.21
-Nodes (9): nn(), sr(), C(), et(), j(), L(), N(), tt() (+1 more)
+Nodes (7): sr(), C(), et(), L(), N(), tt(), xs()
 
 ### Community 21 - ".copy"
-Cohesion: 0.22
-Nodes (3): he(), ri(), ye()
+Cohesion: 0.15
+Nodes (4): he(), Ot, ri(), ye()
 
 ### Community 22 - "Umami Analytics // Portfolio Demo Edition"
 Cohesion: 0.22
@@ -162,17 +170,17 @@ Nodes (5): cleanUrls, headers, rewrites, $schema, trailingSlash
 ## Knowledge Gaps
 - **44 isolated node(s):** `SHADER_PRESETS`, `MOCK_WEBSITES`, `fe`, `pe`, `Ei` (+39 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 169 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **9 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **7 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `_` connect `_` to `webgl-backgrounds.js`, `q`, `U`, `ar`, `W`, `ks`, `pt`, `it`, `.z`, `ke`, `tn`, `.update`, `V`, `.intersectMeshes`, `le`, `sr`, `.addAttribute`, `Ot`, `.sub`, `.copy`, `ct`, `zs`, `vt`, `.computeBoundingSphere`, `oe`, `.multiply`, `ue`, `ji`?**
-  _High betweenness centrality (0.706) - this node is a cross-community bridge._
-- **Why does `V` connect `V` to `webgl-backgrounds.js`, `_`, `W`, `.update`, `.intersectMeshes`, `sr`, `.sub`, `.copy`, `.computeBoundingSphere`, `ji`?**
-  _High betweenness centrality (0.065) - this node is a cross-community bridge._
+- **Why does `_` connect `_` to `webgl-backgrounds.js`, `q`, `U`, `ar`, `zt`, `ks`, `pt`, `W`, `.z`, `ke`, `tn`, `j`, `V`, `.intersectMeshes`, `le`, `sr`, `.addAttribute`, `.sub`, `.copy`, `ct`, `zs`, `vt`, `oe`, `.multiply`, `ue`, `ji`?**
+  _High betweenness centrality (0.669) - this node is a cross-community bridge._
+- **Why does `V` connect `V` to `webgl-backgrounds.js`, `_`, `zt`, `.z`, `.intersectMeshes`, `sr`, `.sub`, `.copy`, `ji`?**
+  _High betweenness centrality (0.062) - this node is a cross-community bridge._
 - **Why does `ks` connect `ks` to `webgl-backgrounds.js`, `_`, `q`?**
-  _High betweenness centrality (0.060) - this node is a cross-community bridge._
+  _High betweenness centrality (0.057) - this node is a cross-community bridge._
 - **What connects `SHADER_PRESETS`, `MOCK_WEBSITES`, `fe` to the rest of the system?**
   _44 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `webgl-backgrounds.js` be split into smaller, more focused modules?**

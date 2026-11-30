@@ -249,6 +249,33 @@ export class UmamiDemoApp {
     const progressStatus = document.getElementById('demo-progress-status');
     const btnEnter = document.getElementById('btn-enter-demo');
 
+    const dismissSplash = () => {
+      if (splash) {
+        splash.classList.add('hidden', 'fade-out', 'dismissed');
+        splash.style.opacity = '0';
+        splash.style.pointerEvents = 'none';
+        splash.style.display = 'none';
+      }
+      if (appShell) appShell.classList.add('visible');
+    };
+
+    // Permite fechar a qualquer instante clicando no botão ou teclando Enter/Espaço/Escape
+    if (btnEnter) {
+      btnEnter.addEventListener('click', dismissSplash);
+    }
+    if (splash) {
+      splash.addEventListener('click', (e) => {
+        if (e.target === splash || e.target.closest('#btn-enter-demo')) {
+          dismissSplash();
+        }
+      });
+    }
+    window.addEventListener('keydown', (e) => {
+      if (['Enter', 'Space', 'Escape'].includes(e.code) && splash && !splash.classList.contains('hidden')) {
+        dismissSplash();
+      }
+    });
+
     const bootSteps = [
       { pct: 25, status: 'ALOCANDO BUFFERS DE TELEMETRIA...', lineId: 'boot-line-1' },
       { pct: 55, status: 'CARREGANDO 34 SHADERS WEBGL GPU...', lineId: 'boot-line-2' },
@@ -268,15 +295,11 @@ export class UmamiDemoApp {
         currentStep++;
       } else {
         clearInterval(interval);
-        if (btnEnter) {
-          btnEnter.classList.add('ready');
-          btnEnter.addEventListener('click', () => {
-            if (splash) splash.classList.add('fade-out');
-            if (appShell) appShell.classList.add('visible');
-          });
-        }
+        if (btnEnter) btnEnter.classList.add('ready');
+        // Transiciona automaticamente após a conclusão para o usuário não ficar preso
+        setTimeout(dismissSplash, 400);
       }
-    }, 280);
+    }, 180);
   }
 
   // =========================================================
@@ -1349,7 +1372,11 @@ export class UmamiDemoApp {
   }
 }
 
-// Inicializa quando o DOM estiver pronto
-document.addEventListener('DOMContentLoaded', () => {
+// Inicialização resiliente a qualquer estado de carregamento do DOM
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => {
+    window.umamiApp = new UmamiDemoApp();
+  });
+} else {
   window.umamiApp = new UmamiDemoApp();
-});
+}
