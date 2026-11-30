@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta name="description" content="Umami Analytics — Portfolio Demo Edition. Privacy-first, real-time analytics suite com interface Liquid Glass e 34 WebGL GPU Shaders.">
+  <meta name="description" content="Umami Analytics — Portfolio Demo Edition. Enterprise Web Telemetry, Privacy-First Architecture, 34 WebGL GPU Shaders & Liquid Glass Interface.">
   <meta name="theme-color" content="#040407">
   <title>Umami Analytics // Portfolio Demo Edition</title>
 
@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css?v=20261110">
+  <link rel="stylesheet" href="css/style.css?v=20261130">
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
 </head>
@@ -44,7 +44,7 @@
       <div class="demo-boot-terminal mono" id="demo-boot-terminal">
         <div class="boot-line active" id="boot-line-1"><span class="boot-tag">[INIT]</span> Alocando buffer de telemetria analítica e cache in-memory...</div>
         <div class="boot-line" id="boot-line-2"><span class="boot-tag">[ENGINE]</span> Carregando 34 Shaders WebGL GPU (Liquid Glassmorphism)...</div>
-        <div class="boot-line" id="boot-line-3"><span class="boot-tag">[SYNTHESIS]</span> Gerando streams de tráfego sintético e eventos sem dados pessoais...</div>
+        <div class="boot-line" id="boot-line-3"><span class="boot-tag">[SYNTHESIS]</span> Inicializando módulos de Funis, Replays, Retenção, Web Vitals e Receita...</div>
         <div class="boot-line" id="boot-line-4"><span class="boot-tag">[READY]</span> Pipeline de telemetria pronto. Transicionando para interface...</div>
       </div>
 
@@ -81,7 +81,7 @@
        ========================================================= -->
   <div id="app-shell">
 
-    <!-- Top System Header -->
+    <!-- Top System Header (TopNav) -->
     <header id="top-bar" class="glass-panel reveal-item reveal-delay-1">
       <div class="top-left">
         <div class="system-brand" title="Umami Analytics Dashboard">
@@ -98,8 +98,50 @@
           </div>
         </div>
 
-        <!-- Website Selector Pill & Dropdown -->
+        <!-- Seletor de Módulo / Entidade Global (Websites, Links, Pixels, Boards, Teams, Settings) -->
         <div class="website-selector-wrap">
+          <button class="website-pill" id="entity-selector-trigger" title="Alternar Módulo do Sistema">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span id="current-entity-name">Websites</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="website-dropdown" id="entity-dropdown">
+            <div class="website-opt active" data-entity="websites">
+              <div class="website-opt-title">Websites & Telemetria</div>
+              <div class="website-opt-domain">Métricas, tráfego, funis e replays</div>
+            </div>
+            <div class="website-opt" data-entity="links">
+              <div class="website-opt-title">Links Rastreáveis</div>
+              <div class="website-opt-domain">Encurtador de URLs & rastreio de campanhas</div>
+            </div>
+            <div class="website-opt" data-entity="pixels">
+              <div class="website-opt-title">Tracking Pixels 1x1</div>
+              <div class="website-opt-domain">Web beacons para email marketing</div>
+            </div>
+            <div class="website-opt" data-entity="boards">
+              <div class="website-opt-title">Boards Personalizados</div>
+              <div class="website-opt-domain">Relatórios & dashboards com widgets</div>
+            </div>
+            <div class="website-opt" data-entity="teams">
+              <div class="website-opt-title">Equipes & Colaboração</div>
+              <div class="website-opt-domain">Gestão de membros e permissões</div>
+            </div>
+            <div class="website-opt" data-entity="settings">
+              <div class="website-opt-title">Configurações & API</div>
+              <div class="website-opt-domain">2FA, tokens MCP e snippet de tracking</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Seletor do Website Ativo -->
+        <div class="website-selector-wrap" id="website-picker-wrap">
           <button class="website-pill" id="website-selector-trigger">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="12" cy="12" r="10"></circle>
@@ -115,34 +157,6 @@
             <!-- Injetado dinamicamente -->
           </div>
         </div>
-      </div>
-
-      <!-- Navigation Tabs (Center) -->
-      <div class="top-center">
-        <nav class="view-tabs-container">
-          <button class="view-tab active" data-view="overview">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="3" y="3" width="7" height="7"></rect>
-              <rect x="14" y="3" width="7" height="7"></rect>
-              <rect x="14" y="14" width="7" height="7"></rect>
-              <rect x="3" y="14" width="7" height="7"></rect>
-            </svg>
-            <span>Visão Geral</span>
-          </button>
-          <button class="view-tab" data-view="realtime">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
-            </svg>
-            <span>Tempo Real</span>
-          </button>
-          <button class="view-tab" data-view="websites">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-              <polyline points="9 22 9 12 15 12 15 22"></polyline>
-            </svg>
-            <span>Websites</span>
-          </button>
-        </nav>
       </div>
 
       <!-- Top Right Controls -->
@@ -167,6 +181,13 @@
           </div>
         </div>
 
+        <!-- Botão Recarregar Dados -->
+        <button class="refresh-trigger-btn" id="refresh-data-btn" title="Sincronizar Dados">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
+          </svg>
+        </button>
+
         <!-- Demo Mode Info Pill -->
         <button class="demo-tag-pill" id="open-demo-info-btn">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -179,107 +200,149 @@
       </div>
     </header>
 
-    <!-- Sub-bar: Site info & Time Range Filters -->
-    <div class="glass-panel sub-bar-panel reveal-item reveal-delay-2">
-      <div class="sub-left">
-        <h2 class="site-title" id="active-site-title">Nexus AI Cloud Platform</h2>
-        <div class="site-domain-badge mono">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
-            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
-          </svg>
-          <span id="active-site-domain">saas.nexus-ai.dev</span>
-        </div>
-      </div>
+    <!-- Sub-bar com Categorias Canônicas do Umami e Filtro Temporal -->
+    <div class="glass-panel sub-bar-panel reveal-item reveal-delay-2" id="website-subnav-panel">
+      <div style="display:flex; flex-direction:column; gap:8px; width:100%;">
+        
+        <!-- Category Sub-Nav Bar (Traffic, Behavior, Audience, Growth) -->
+        <div class="category-nav-bar">
+          
+          <!-- Grupo 1: Tráfego (Traffic) -->
+          <div class="cat-group">
+            <span class="cat-label">Tráfego</span>
+            <button class="nav-subtab active" data-view="overview">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+              <span>Visão Geral</span>
+            </button>
+            <button class="nav-subtab" data-view="events">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+              <span>Eventos</span>
+            </button>
+            <button class="nav-subtab" data-view="sessions">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+              <span>Sessões</span>
+            </button>
+            <button class="nav-subtab" data-view="realtime">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              <span>Tempo Real</span>
+            </button>
+            <button class="nav-subtab" data-view="performance">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path></svg>
+              <span>Desempenho (Vitals)</span>
+            </button>
+            <button class="nav-subtab" data-view="compare">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+              <span>Comparar</span>
+            </button>
+            <button class="nav-subtab" data-view="breakdown">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+              <span>Detalhamento</span>
+            </button>
+          </div>
 
-      <div class="sub-right">
-        <div class="time-range-group">
-          <button class="range-btn" data-range="today">Hoje</button>
-          <button class="range-btn" data-range="24h">24h</button>
-          <button class="range-btn active" data-range="7d">7 Dias</button>
-          <button class="range-btn" data-range="30d">30 Dias</button>
-          <button class="range-btn" data-range="90d">90 Dias</button>
-          <button class="range-btn" data-range="1y">1 Ano</button>
+          <!-- Grupo 2: Comportamento (Behavior) -->
+          <div class="cat-group">
+            <span class="cat-label">Comportamento</span>
+            <button class="nav-subtab" data-view="funnels">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+              <span>Funis</span>
+            </button>
+            <button class="nav-subtab" data-view="retention">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3v7a6 6 0 0 0 12 0V3"></path><line x1="4" y1="3" x2="8" y2="3"></line><line x1="16" y1="3" x2="20" y2="3"></line></svg>
+              <span>Retenção</span>
+            </button>
+            <button class="nav-subtab" data-view="replays">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              <span>Gravações (Replays)</span>
+            </button>
+            <button class="nav-subtab" data-view="goals">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+              <span>Metas</span>
+            </button>
+            <button class="nav-subtab" data-view="journeys">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+              <span>Jornadas</span>
+            </button>
+            <button class="nav-subtab" data-view="heatmaps">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2c-4 4-6 7.5-6 11a6 6 0 0 0 12 0c0-3.5-2-7-6-11z"></path></svg>
+              <span>Heatmaps</span>
+            </button>
+          </div>
+
+          <!-- Grupo 3: Audiência & Crescimento (Audience & Growth) -->
+          <div class="cat-group">
+            <span class="cat-label">Crescimento</span>
+            <button class="nav-subtab" data-view="cohorts">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+              <span>Coortes</span>
+            </button>
+            <button class="nav-subtab" data-view="utm">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+              <span>Campanhas (UTM)</span>
+            </button>
+            <button class="nav-subtab" data-view="revenue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+              <span>Receita & E-commerce</span>
+            </button>
+            <button class="nav-subtab" data-view="attribution">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+              <span>Atribuição</span>
+            </button>
+          </div>
+
         </div>
 
-        <button class="refresh-trigger-btn" id="refresh-metrics-btn" title="Atualizar Dados">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <polyline points="23 4 23 10 17 10"></polyline>
-            <polyline points="1 20 1 14 7 14"></polyline>
-            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
-          </svg>
-        </button>
+        <!-- Linha inferior da Sub-bar: Nome do Site e Seletor de Período -->
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div class="sub-left">
+            <h2 class="site-title" id="active-site-title">Nexus AI Cloud Platform</h2>
+            <div class="site-domain-badge mono">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+              <span id="active-site-domain">saas.nexus-ai.dev</span>
+            </div>
+          </div>
+
+          <div class="sub-right">
+            <div class="time-range-group">
+              <button class="range-btn" data-range="today">Hoje</button>
+              <button class="range-btn" data-range="24h">24h</button>
+              <button class="range-btn active" data-range="7d">7 Dias</button>
+              <button class="range-btn" data-range="30d">30 Dias</button>
+              <button class="range-btn" data-range="1y">1 Ano</button>
+            </div>
+          </div>
+        </div>
+
       </div>
     </div>
 
     <!-- =========================================================
-         SECTION: OVERVIEW (DEFAULT)
+         VIEW 1: OVERVIEW (VISÃO GERAL)
          ========================================================= -->
-    <div id="overview-section" style="display:flex; flex-direction:column; gap:20px;">
+    <div id="overview-section" class="content-view-section" style="display:flex; flex-direction:column; gap:20px;">
       
       <!-- Hero 5 Metric Cards -->
       <div class="metrics-grid reveal-item reveal-delay-2">
-        
-        <!-- 1. Visualizações -->
         <div class="metric-card">
-          <div class="metric-header">
-            <span class="metric-label">Visualizações de Páginas</span>
-            <span class="metric-delta positive">+14.2%</span>
-          </div>
-          <div class="metric-body">
-            <span class="metric-value" id="metric-views-val">248.930</span>
-            <canvas class="metric-sparkline-canvas" id="sparkline-views"></canvas>
-          </div>
+          <div class="metric-header"><span class="metric-label">Visualizações de Páginas</span><span class="metric-delta positive">+14.2%</span></div>
+          <div class="metric-body"><span class="metric-value" id="metric-views-val">248.930</span><canvas class="metric-sparkline-canvas" id="sparkline-views"></canvas></div>
         </div>
-
-        <!-- 2. Visitantes Únicos -->
         <div class="metric-card">
-          <div class="metric-header">
-            <span class="metric-label">Visitantes Únicos</span>
-            <span class="metric-delta positive">+8.6%</span>
-          </div>
-          <div class="metric-body">
-            <span class="metric-value" id="metric-visitors-val">68.410</span>
-            <canvas class="metric-sparkline-canvas" id="sparkline-visitors"></canvas>
-          </div>
+          <div class="metric-header"><span class="metric-label">Visitantes Únicos</span><span class="metric-delta positive">+8.6%</span></div>
+          <div class="metric-body"><span class="metric-value" id="metric-visitors-val">68.410</span><canvas class="metric-sparkline-canvas" id="sparkline-visitors"></canvas></div>
         </div>
-
-        <!-- 3. Visitas / Sessões -->
         <div class="metric-card">
-          <div class="metric-header">
-            <span class="metric-label">Sessões Totais</span>
-            <span class="metric-delta positive">+11.8%</span>
-          </div>
-          <div class="metric-body">
-            <span class="metric-value" id="metric-visits-val">94.220</span>
-            <canvas class="metric-sparkline-canvas" id="sparkline-visits"></canvas>
-          </div>
+          <div class="metric-header"><span class="metric-label">Sessões Totais</span><span class="metric-delta positive">+11.8%</span></div>
+          <div class="metric-body"><span class="metric-value" id="metric-visits-val">94.220</span><canvas class="metric-sparkline-canvas" id="sparkline-visits"></canvas></div>
         </div>
-
-        <!-- 4. Taxa de Rejeição -->
         <div class="metric-card">
-          <div class="metric-header">
-            <span class="metric-label">Taxa de Rejeição</span>
-            <span class="metric-delta positive">-2.1%</span>
-          </div>
-          <div class="metric-body">
-            <span class="metric-value" id="metric-bounce-val">31.4%</span>
-            <canvas class="metric-sparkline-canvas" id="sparkline-bounce"></canvas>
-          </div>
+          <div class="metric-header"><span class="metric-label">Taxa de Rejeição</span><span class="metric-delta positive">-2.1%</span></div>
+          <div class="metric-body"><span class="metric-value" id="metric-bounce-val">31.4%</span><canvas class="metric-sparkline-canvas" id="sparkline-bounce"></canvas></div>
         </div>
-
-        <!-- 5. Duração Média -->
         <div class="metric-card">
-          <div class="metric-header">
-            <span class="metric-label">Tempo Médio de Visita</span>
-            <span class="metric-delta positive">+18s</span>
-          </div>
-          <div class="metric-body">
-            <span class="metric-value" id="metric-duration-val">3m 48s</span>
-            <canvas class="metric-sparkline-canvas" id="sparkline-duration"></canvas>
-          </div>
+          <div class="metric-header"><span class="metric-label">Tempo Médio de Visita</span><span class="metric-delta positive">+18s</span></div>
+          <div class="metric-body"><span class="metric-value" id="metric-duration-val">3m 48s</span><canvas class="metric-sparkline-canvas" id="sparkline-duration"></canvas></div>
         </div>
-
       </div>
 
       <!-- Main Time-Series Analytics Chart -->
@@ -290,17 +353,10 @@
             <span style="font-size:11px; color:var(--text-tertiary);" class="mono">Amostragem em Alta Resolução</span>
           </div>
           <div class="chart-legend">
-            <div class="legend-item">
-              <span class="legend-pill views"></span>
-              <span>Visualizações</span>
-            </div>
-            <div class="legend-item">
-              <span class="legend-pill visitors"></span>
-              <span>Visitantes</span>
-            </div>
+            <div class="legend-item"><span class="legend-pill views"></span><span>Visualizações</span></div>
+            <div class="legend-item"><span class="legend-pill visitors"></span><span>Visitantes</span></div>
           </div>
         </div>
-
         <div class="chart-container">
           <canvas id="main-analytics-canvas"></canvas>
           <div class="chart-tooltip mono" id="chart-tooltip"></div>
@@ -309,8 +365,6 @@
 
       <!-- Primary Breakdown: Páginas & Origens -->
       <div class="breakdown-row-primary reveal-item reveal-delay-4">
-        
-        <!-- Páginas -->
         <div class="glass-panel breakdown-card">
           <div class="breakdown-header">
             <div class="breakdown-tabs">
@@ -319,19 +373,13 @@
               <button class="b-tab-btn pages-tab-btn" data-subtab="exit">Saída</button>
             </div>
             <div class="breakdown-search">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="11" cy="11" r="8"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              </svg>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
               <input type="text" id="pages-search-input" placeholder="Filtrar URL...">
             </div>
           </div>
-          <div class="breakdown-list" id="pages-breakdown-list">
-            <!-- Injetado dinamicamente -->
-          </div>
+          <div class="breakdown-list" id="pages-breakdown-list"></div>
         </div>
 
-        <!-- Origens / Referrers -->
         <div class="glass-panel breakdown-card">
           <div class="breakdown-header">
             <div class="breakdown-tabs">
@@ -339,79 +387,43 @@
               <button class="b-tab-btn ref-tab-btn" data-subtab="utm">Campanhas</button>
             </div>
             <div class="breakdown-search">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="11" cy="11" r="8"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              </svg>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
               <input type="text" id="ref-search-input" placeholder="Filtrar origem...">
             </div>
           </div>
-          <div class="breakdown-list" id="referrers-breakdown-list">
-            <!-- Injetado dinamicamente -->
-          </div>
+          <div class="breakdown-list" id="referrers-breakdown-list"></div>
         </div>
-
       </div>
 
-      <!-- Secondary Breakdown: Navegadores, SO, Dispositivos & Países -->
+      <!-- Secondary Breakdown: Navegadores, SO, Países -->
       <div class="breakdown-row-secondary reveal-item reveal-delay-5">
-        
-        <!-- Navegadores & SO -->
         <div class="glass-panel breakdown-card">
-          <div class="breakdown-header">
-            <span style="font-size:13px; font-weight:700; color:#fff;">Navegadores & Plataformas</span>
-          </div>
-          <div class="breakdown-list" id="browsers-breakdown-list">
-            <!-- Injetado dinamicamente -->
-          </div>
+          <div class="breakdown-header"><span style="font-size:13px; font-weight:700; color:#fff;">Navegadores & Plataformas</span></div>
+          <div class="breakdown-list" id="browsers-breakdown-list"></div>
         </div>
-
-        <!-- Dispositivos & SO -->
         <div class="glass-panel breakdown-card">
-          <div class="breakdown-header">
-            <span style="font-size:13px; font-weight:700; color:#fff;">Sistemas Operacionais</span>
-          </div>
-          <div class="breakdown-list" id="os-breakdown-list">
-            <!-- Injetado dinamicamente -->
-          </div>
+          <div class="breakdown-header"><span style="font-size:13px; font-weight:700; color:#fff;">Sistemas Operacionais</span></div>
+          <div class="breakdown-list" id="os-breakdown-list"></div>
         </div>
-
-        <!-- Países com Bandeiras -->
         <div class="glass-panel breakdown-card">
-          <div class="breakdown-header">
-            <span style="font-size:13px; font-weight:700; color:#fff;">Geolocalização Global</span>
-          </div>
-          <div class="breakdown-list" id="countries-breakdown-list">
-            <!-- Injetado dinamicamente -->
-          </div>
+          <div class="breakdown-header"><span style="font-size:13px; font-weight:700; color:#fff;">Geolocalização Global</span></div>
+          <div class="breakdown-list" id="countries-breakdown-list"></div>
         </div>
-
       </div>
 
       <!-- Custom Events & Dispositivos -->
       <div class="breakdown-row-primary reveal-item">
-        
-        <!-- Custom Events -->
         <div class="glass-panel breakdown-card">
           <div class="breakdown-header">
-            <span style="font-size:13px; font-weight:700; color:#fff;">Eventos Personalizados & Conversões</span>
-            <span style="font-size:10px; color:var(--accent-purple);" class="mono">AUTOMATIC TRACKING</span>
+            <span style="font-size:13px; font-weight:700; color:#fff;">Eventos Personalizados</span>
+            <span style="font-size:10px; color:var(--accent-purple);" class="mono">LIVE TRACKING</span>
           </div>
-          <div class="breakdown-list" id="events-breakdown-list">
-            <!-- Injetado dinamicamente -->
-          </div>
+          <div class="breakdown-list" id="events-breakdown-list"></div>
         </div>
-
-        <!-- Dispositivos & Form Factors -->
         <div class="glass-panel breakdown-card">
-          <div class="breakdown-header">
-            <span style="font-size:13px; font-weight:700; color:#fff;">Distribuição de Dispositivos</span>
-          </div>
-          <div class="breakdown-list" id="devices-breakdown-list">
-            <!-- Injetado dinamicamente -->
-          </div>
+          <div class="breakdown-header"><span style="font-size:13px; font-weight:700; color:#fff;">Distribuição de Dispositivos</span></div>
+          <div class="breakdown-list" id="devices-breakdown-list"></div>
         </div>
-
       </div>
 
       <!-- Realtime Activity Stream -->
@@ -421,57 +433,767 @@
             <span class="demo-pulse-dot"></span>
             <h3 style="font-size:15px; font-weight:700; color:#fff;">Stream de Acessos em Tempo Real</h3>
           </div>
-          <span style="font-size:11px; color:var(--text-tertiary);" class="mono">LIVE TELEMETRY STREAM</span>
+          <span style="font-size:11px; color:var(--text-tertiary);" class="mono">EDGE INGESTION STREAM</span>
         </div>
-        <div class="feed-stream-container" id="realtime-stream-feed">
-          <!-- Injetado dinamicamente a cada 3s -->
-        </div>
+        <div class="feed-stream-container" id="realtime-stream-feed"></div>
       </div>
 
     </div>
 
     <!-- =========================================================
-         SECTION: REALTIME DEDICATED VIEW
+         VIEW 2: EVENTOS (EVENTS)
          ========================================================= -->
-    <div id="realtime-section" style="display:none; flex-direction:column; gap:20px;">
-      <div class="glass-panel" style="padding:28px; text-align:center;">
-        <span class="demo-pulse-dot" style="width:12px; height:12px; margin-bottom:12px; display:inline-block;"></span>
-        <h2 style="font-family:var(--font-display); font-size:32px; font-weight:800; color:#fff; margin-bottom:6px;">Radar Global em Tempo Real</h2>
-        <p style="color:var(--text-secondary); font-size:14px; max-width:540px; margin:0 auto 24px;">Monitoramento de conexões simultâneas, tráfego geográfico ativo e distribuição por nós de borda sem retenção de cookies invasivos.</p>
-        <div style="display:flex; justify-content:center; gap:24px; flex-wrap:wrap;">
-          <div class="glass-panel" style="padding:16px 24px; min-width:180px;">
-            <div style="color:var(--text-tertiary); font-size:11px;">Visitantes Ativos</div>
-            <div style="font-size:28px; font-weight:800; color:#34d399;" class="mono" id="realtime-active-counter">142</div>
+    <div id="events-section" class="content-view-section" style="display:none; flex-direction:column; gap:20px;">
+      <div class="glass-panel table-panel" style="padding:24px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+          <div>
+            <h3 style="font-size:18px; font-weight:700; color:#fff;">Eventos Personalizados Registrados</h3>
+            <span style="font-size:12px; color:var(--text-tertiary);">Rastreamento de ações, cliques em botões, formulários e conversões de software</span>
           </div>
-          <div class="glass-panel" style="padding:16px 24px; min-width:180px;">
-            <div style="color:var(--text-tertiary); font-size:11px;">Países Conectados</div>
-            <div style="font-size:28px; font-weight:800; color:#38bdf8;" class="mono">28</div>
+          <span class="status-badge purple mono">TELEMETRY INGESTION ACTIVE</span>
+        </div>
+        <div class="data-table-container">
+          <table class="umami-table" id="events-table">
+            <thead>
+              <tr>
+                <th>Nome do Evento</th>
+                <th>Disparos Totais</th>
+                <th>Usuários Únicos</th>
+                <th>Frequência / Minuto</th>
+                <th>Último Disparo</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="events-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         VIEW 3: SESSÕES (SESSIONS)
+         ========================================================= -->
+    <div id="sessions-section" class="content-view-section" style="display:none; flex-direction:column; gap:20px;">
+      <div class="glass-panel table-panel" style="padding:24px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+          <div>
+            <h3 style="font-size:18px; font-weight:700; color:#fff;">Sessões de Usuários</h3>
+            <span style="font-size:12px; color:var(--text-tertiary);">Sessões criptograficamente anônimas com histórico de páginas e duração</span>
           </div>
-          <div class="glass-panel" style="padding:16px 24px; min-width:180px;">
-            <div style="color:var(--text-tertiary); font-size:11px;">Páginas Ativas</div>
-            <div style="font-size:28px; font-weight:800; color:#a78bfa;" class="mono">14</div>
+          <div style="display:flex; gap:10px;">
+            <span class="status-badge green mono">ZERO COOKIE TRACKING</span>
+          </div>
+        </div>
+        <div class="data-table-container">
+          <table class="umami-table" id="sessions-table">
+            <thead>
+              <tr>
+                <th>Sessão / Usuário</th>
+                <th>Origem Geográfica</th>
+                <th>Navegador & SO</th>
+                <th>Dispositivo</th>
+                <th>Páginas</th>
+                <th>Duração</th>
+                <th>Horário</th>
+                <th>Ação</th>
+              </tr>
+            </thead>
+            <tbody id="sessions-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         VIEW 4: TEMPO REAL (REALTIME DEDICATED)
+         ========================================================= -->
+    <div id="realtime-section" class="content-view-section" style="display:none; flex-direction:column; gap:20px;">
+      <div class="glass-panel" style="padding:24px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+          <div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="demo-pulse-dot"></span>
+              <h3 style="font-size:18px; font-weight:700; color:#fff;">Radar Global de Conexões em Tempo Real</h3>
+            </div>
+            <span style="font-size:12px; color:var(--text-tertiary);">Distribuição geográfica instantânea nos nós de borda (Edge PoPs)</span>
+          </div>
+          <div class="mono" id="realtime-active-counter" style="font-size:13px; color:#34d399; font-weight:700;">142 SESSÕES SIMULTÂNEAS</div>
+        </div>
+        
+        <!-- Radar Map SVG -->
+        <div class="realtime-radar-map-wrap">
+          <svg viewBox="0 0 1000 480" style="width:100%; height:100%; opacity:0.35;">
+            <!-- Linhas de Grade e Continentes Abstratos -->
+            <path d="M150,120 Q220,100 280,140 Q350,180 320,260 Q260,340 200,320 Q140,240 150,120 Z" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.12)" />
+            <path d="M420,100 Q560,70 600,150 Q620,240 540,300 Q460,340 430,220 Z" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.12)" />
+            <path d="M680,120 Q840,100 880,220 Q820,320 740,300 Q680,220 680,120 Z" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.12)" />
+            <path d="M260,320 Q320,310 330,420 Q280,460 250,400 Z" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.12)" />
+            <path d="M740,340 Q840,340 820,440 Q740,450 720,380 Z" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.12)" />
+          </svg>
+          
+          <!-- Pulsing Beacons -->
+          <div class="radar-beacon" style="left:28%; top:68%;" title="São Paulo (GRU) - 48 conexões"></div>
+          <div class="radar-beacon" style="left:26%; top:34%;" title="Virgínia (IAD) - 52 conexões"></div>
+          <div class="radar-beacon" style="left:51%; top:28%;" title="Frankfurt (FRA) - 24 conexões"></div>
+          <div class="radar-beacon" style="left:81%; top:36%;" title="Tóquio (NRT) - 18 conexões"></div>
+          <div class="radar-beacon" style="left:76%; top:60%;" title="Singapura (SIN) - 14 conexões"></div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:14px; margin-top:18px;">
+          <div class="glass-panel" style="padding:16px;">
+            <div style="color:var(--text-tertiary); font-size:11px;">São Paulo (GRU)</div>
+            <div style="font-size:22px; font-weight:800; color:#34d399;" class="mono">48 online</div>
+            <div style="font-size:10px; color:var(--text-tertiary); margin-top:4px;">Latência: 12ms</div>
+          </div>
+          <div class="glass-panel" style="padding:16px;">
+            <div style="color:var(--text-tertiary); font-size:11px;">N. Virgínia (IAD)</div>
+            <div style="font-size:22px; font-weight:800; color:#38bdf8;" class="mono">52 online</div>
+            <div style="font-size:10px; color:var(--text-tertiary); margin-top:4px;">Latência: 24ms</div>
+          </div>
+          <div class="glass-panel" style="padding:16px;">
+            <div style="color:var(--text-tertiary); font-size:11px;">Frankfurt (FRA)</div>
+            <div style="font-size:22px; font-weight:800; color:#a78bfa;" class="mono">24 online</div>
+            <div style="font-size:10px; color:var(--text-tertiary); margin-top:4px;">Latência: 38ms</div>
+          </div>
+          <div class="glass-panel" style="padding:16px;">
+            <div style="color:var(--text-tertiary); font-size:11px;">Tóquio (NRT)</div>
+            <div style="font-size:22px; font-weight:800; color:#fbbf24;" class="mono">18 online</div>
+            <div style="font-size:10px; color:var(--text-tertiary); margin-top:4px;">Latência: 52ms</div>
           </div>
         </div>
       </div>
     </div>
 
     <!-- =========================================================
-         SECTION: WEBSITES DIRECTORY VIEW
+         VIEW 5: DESEMPENHO (CORE WEB VITALS)
          ========================================================= -->
-    <div id="websites-section" style="display:none; flex-direction:column; gap:20px;">
+    <div id="performance-section" class="content-view-section" style="display:none; flex-direction:column; gap:20px;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <h3 style="font-size:20px; font-weight:700; color:#fff;">Desempenho & Core Web Vitals</h3>
+          <span style="font-size:12px; color:var(--text-tertiary);">Auditoria contínua de experiência de página real (CrUX / RUM)</span>
+        </div>
+        <span class="status-badge green mono">CRUX SCORE: 98/100</span>
+      </div>
+
+      <div class="vitals-grid">
+        <div class="vital-card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-weight:700; color:#fff; font-size:14px;">LCP</span>
+            <span class="status-badge green">BOM</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:16px;">
+            <div class="vital-score-circle">1.18s</div>
+            <div>
+              <div style="font-size:12px; color:var(--text-secondary);">Largest Contentful Paint</div>
+              <div style="font-size:11px; color:var(--text-tertiary); margin-top:2px;">Meta: &lt; 2.5s</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="vital-card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-weight:700; color:#fff; font-size:14px;">INP</span>
+            <span class="status-badge green">BOM</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:16px;">
+            <div class="vital-score-circle" style="border-color:#38bdf8; box-shadow:0 0 16px rgba(56,189,248,0.3);">42ms</div>
+            <div>
+              <div style="font-size:12px; color:var(--text-secondary);">Interaction to Next Paint</div>
+              <div style="font-size:11px; color:var(--text-tertiary); margin-top:2px;">Meta: &lt; 200ms</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="vital-card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-weight:700; color:#fff; font-size:14px;">CLS</span>
+            <span class="status-badge green">BOM</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:16px;">
+            <div class="vital-score-circle" style="border-color:#a78bfa; box-shadow:0 0 16px rgba(167,139,250,0.3);">0.012</div>
+            <div>
+              <div style="font-size:12px; color:var(--text-secondary);">Cumulative Layout Shift</div>
+              <div style="font-size:11px; color:var(--text-tertiary); margin-top:2px;">Meta: &lt; 0.1</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="vital-card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-weight:700; color:#fff; font-size:14px;">FCP</span>
+            <span class="status-badge green">BOM</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:16px;">
+            <div class="vital-score-circle">0.64s</div>
+            <div>
+              <div style="font-size:12px; color:var(--text-secondary);">First Contentful Paint</div>
+              <div style="font-size:11px; color:var(--text-tertiary); margin-top:2px;">Meta: &lt; 1.8s</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="vital-card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-weight:700; color:#fff; font-size:14px;">TTFB</span>
+            <span class="status-badge green">BOM</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:16px;">
+            <div class="vital-score-circle">98ms</div>
+            <div>
+              <div style="font-size:12px; color:var(--text-secondary);">Time to First Byte</div>
+              <div style="font-size:11px; color:var(--text-tertiary); margin-top:2px;">Meta: &lt; 800ms</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-panel table-panel" style="padding:24px;">
+        <h4 style="font-size:15px; font-weight:700; color:#fff; margin-bottom:14px;">Rotas Auditadas & Tempos de Resposta</h4>
+        <div class="data-table-container">
+          <table class="umami-table">
+            <thead>
+              <tr><th>Rota / URL</th><th>Amostras</th><th>LCP (p75)</th><th>INP (p75)</th><th>CLS (p75)</th><th>Classificação</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono">/dashboard</td><td>84.210</td><td>1.12s</td><td>38ms</td><td>0.008</td><td><span class="status-badge green">Excelente</span></td></tr>
+              <tr><td class="mono">/pricing</td><td>42.190</td><td>1.24s</td><td>44ms</td><td>0.015</td><td><span class="status-badge green">Excelente</span></td></tr>
+              <tr><td class="mono">/docs/api/quickstart</td><td>28.940</td><td>0.98s</td><td>32ms</td><td>0.004</td><td><span class="status-badge green">Excelente</span></td></tr>
+              <tr><td class="mono">/features/ai-agents</td><td>21.800</td><td>1.45s</td><td>58ms</td><td>0.022</td><td><span class="status-badge green">Bom</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         VIEW 6: COMPARAR (COMPARE)
+         ========================================================= -->
+    <div id="compare-section" class="content-view-section" style="display:none; flex-direction:column; gap:20px;">
+      <div class="glass-panel" style="padding:24px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+          <div>
+            <h3 style="font-size:18px; font-weight:700; color:#fff;">Comparação de Períodos</h3>
+            <span style="font-size:12px; color:var(--text-tertiary);">Análise de variação de tráfego entre o período atual e o período anterior</span>
+          </div>
+          <span class="status-badge blue mono">INTERVALO: 7 DIAS VS 7 DIAS ANTERIORES</span>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-header"><span class="metric-label">Visualizações</span><span class="metric-delta positive">+18.4%</span></div>
+            <div class="metric-body"><span class="metric-value">248.930 <span style="font-size:14px; color:var(--text-tertiary);">vs 210.200</span></span></div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-header"><span class="metric-label">Visitantes</span><span class="metric-delta positive">+12.1%</span></div>
+            <div class="metric-body"><span class="metric-value">68.410 <span style="font-size:14px; color:var(--text-tertiary);">vs 61.020</span></span></div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-header"><span class="metric-label">Sessões</span><span class="metric-delta positive">+15.3%</span></div>
+            <div class="metric-body"><span class="metric-value">94.220 <span style="font-size:14px; color:var(--text-tertiary);">vs 81.700</span></span></div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-header"><span class="metric-label">Taxa de Rejeição</span><span class="metric-delta positive">-3.2%</span></div>
+            <div class="metric-body"><span class="metric-value">31.4% <span style="font-size:14px; color:var(--text-tertiary);">vs 34.6%</span></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         VIEW 7: DETALHAMENTO (BREAKDOWN)
+         ========================================================= -->
+    <div id="breakdown-section" class="content-view-section" style="display:none; flex-direction:column; gap:20px;">
+      <div class="glass-panel" style="padding:24px;">
+        <h3 style="font-size:18px; font-weight:700; color:#fff; margin-bottom:12px;">Detalhamento Multidimensional de Propriedades</h3>
+        <p style="font-size:13px; color:var(--text-secondary); margin-bottom:20px;">Cruzamento analítico de atributos de sessão para segmentação precisa de audiência.</p>
+        <div class="breakdown-row-primary">
+          <div class="glass-panel breakdown-card">
+            <div class="breakdown-header"><span style="font-size:13px; font-weight:700; color:#fff;">Navegador × Sistema Operacional</span></div>
+            <div class="breakdown-list" id="breakdown-cross-list"></div>
+          </div>
+          <div class="glass-panel breakdown-card">
+            <div class="breakdown-header"><span style="font-size:13px; font-weight:700; color:#fff;">País × Dispositivo</span></div>
+            <div class="breakdown-list" id="breakdown-geo-device-list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         VIEW 8: FUNIS (FUNNELS)
+         ========================================================= -->
+    <div id="funnels-section" class="content-view-section" style="display:none; flex-direction:column; gap:20px;">
+      <div class="glass-panel" style="padding:24px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+          <div>
+            <h3 style="font-size:18px; font-weight:700; color:#fff;">Funil de Conversão: Aquisição até Assinatura</h3>
+            <span style="font-size:12px; color:var(--text-tertiary);">Monitoramento de evasão e taxa de drop-off por etapa do fluxo</span>
+          </div>
+          <div style="display:flex; gap:12px; align-items:center;">
+            <span class="status-badge green mono">CONVERSÃO GLOBAL: 5.2%</span>
+          </div>
+        </div>
+
+        <div class="funnel-container" id="funnel-steps-container">
+          <!-- Injetado via JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         VIEW 9: RETENÇÃO (RETENTION COHORTS)
+         ========================================================= -->
+    <div id="retention-section" class="content-view-section" style="display:none; flex-direction:column; gap:20px;">
+      <div class="glass-panel" style="padding:24px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+          <div>
+            <h3 style="font-size:18px; font-weight:700; color:#fff;">Matriz de Retenção de Coortes</h3>
+            <span style="font-size:12px; color:var(--text-tertiary);">Percentual de retorno dos visitantes após a primeira sessão ao longo das semanas</span>
+          </div>
+          <span class="status-badge purple mono">COHORT RETENTION ENGINE</span>
+        </div>
+
+        <div id="retention-cohort-matrix">
+          <!-- Injetado via JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         VIEW 10: GRAVAÇÕES DE SESSÃO (REPLAYS)
+         ========================================================= -->
+    <div id="replays-section" class="content-view-section" style="display:none; flex-direction:column; gap:20px;">
+      <div class="glass-panel table-panel" style="padding:24px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+          <div>
+            <h3 style="font-size:18px; font-weight:700; color:#fff;">Gravações de Sessão (Session Replays)</h3>
+            <span style="font-size:12px; color:var(--text-tertiary);">Reprodução interativa dos movimentos de mouse, cliques e fluxos de navegação sem capturar senhas ou dados pessoais</span>
+          </div>
+          <span class="status-badge blue mono">DOM STREAM RECORDER</span>
+        </div>
+
+        <div class="data-table-container">
+          <table class="umami-table" id="replays-table">
+            <thead>
+              <tr>
+                <th>ID do Replay</th>
+                <th>Sessão</th>
+                <th>Origem</th>
+                <th>Dispositivo</th>
+                <th>Duração</th>
+                <th>Eventos</th>
+                <th>Jornada</th>
+                <th>Assistir</th>
+              </tr>
+            </thead>
+            <tbody id="replays-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         VIEW 11: METAS (GOALS)
+         ========================================================= -->
+    <div id="goals-section" class="content-view-section" style="display:none; flex-direction:column; gap:20px;">
+      <div class="glass-panel table-panel" style="padding:24px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+          <div>
+            <h3 style="font-size:18px; font-weight:700; color:#fff;">Metas de Conversão de Negócio</h3>
+            <span style="font-size:12px; color:var(--text-tertiary);">Acompanhamento de objetivos estratégicos, ativações e geração de valor</span>
+          </div>
+          <span class="status-badge green mono">GOALS ENGINE</span>
+        </div>
+        <div class="data-table-container">
+          <table class="umami-table" id="goals-table">
+            <thead>
+              <tr>
+                <th>Meta Estratégica</th>
+                <th>Progresso</th>
+                <th>Realizado / Alvo</th>
+                <th>Taxa de Conversão</th>
+                <th>Valor Gerado</th>
+              </tr>
+            </thead>
+            <tbody id="goals-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         VIEW 12: JORNADAS (JOURNEYS)
+         ========================================================= -->
+    <div id="journeys-section" class="content-view-section" style="display:none; flex-direction:column; gap:20px;">
+      <div class="glass-panel" style="padding:24px;">
+        <h3 style="font-size:18px; font-weight:700; color:#fff; margin-bottom:8px;">Jornadas & Fluxos de Navegação</h3>
+        <p style="font-size:13px; color:var(--text-secondary); margin-bottom:20px;">Mapeamento dos caminhos sequenciais mais percorridos pelos usuários na aplicação.</p>
+        <div id="journeys-graph-container" style="display:flex; flex-direction:column; gap:16px;"></div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         VIEW 13: HEATMAPS
+         ========================================================= -->
+    <div id="heatmaps-section" class="content-view-section" style="display:none; flex-direction:column; gap:20px;">
+      <div class="glass-panel" style="padding:24px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+          <div>
+            <h3 style="font-size:18px; font-weight:700; color:#fff;">Mapa de Calor de Interações (Heatmap)</h3>
+            <span style="font-size:12px; color:var(--text-tertiary);">Densidade espacial de cliques sobre os elementos da interface</span>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="table-btn active">Cliques</button>
+            <button class="table-btn">Movimento</button>
+            <button class="table-btn">Scroll</button>
+          </div>
+        </div>
+
+        <div style="width:100%; height:440px; border-radius:var(--radius-sm); background:#0c0c16; border:1px solid rgba(255,255,255,0.08); position:relative; overflow:hidden;">
+          <div style="position:absolute; inset:20px; border:1px dashed rgba(255,255,255,0.1); border-radius:8px; display:flex; flex-direction:column; padding:24px; gap:20px;">
+            <div style="height:40px; background:rgba(255,255,255,0.05); border-radius:6px; display:flex; align-items:center; padding:0 16px; justify-content:space-between;">
+              <span style="font-size:12px; color:#fff; font-weight:700;">Logo Header</span>
+              <div style="display:flex; gap:12px;"><span style="font-size:11px; color:#aaa;">Docs</span><span style="font-size:11px; color:#aaa;">Pricing</span><span style="font-size:11px; color:#a78bfa; font-weight:700;">Sign In</span></div>
+            </div>
+            <div style="height:140px; background:rgba(255,255,255,0.03); border-radius:8px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px;">
+              <span style="font-size:18px; font-weight:700; color:#fff;">Hero Headline: Enterprise Cloud</span>
+              <button style="padding:8px 24px; border-radius:8px; background:#a78bfa; color:#000; font-weight:700; border:none;">Começar Agora</button>
+            </div>
+          </div>
+          <!-- Pontos de Calor Simulados -->
+          <div style="position:absolute; left:52%; top:42%; width:140px; height:140px; border-radius:50%; background:radial-gradient(circle, rgba(239,68,68,0.8) 0%, rgba(245,158,11,0.5) 40%, rgba(56,189,248,0.2) 70%, transparent 100%); pointer-events:none; filter:blur(10px);"></div>
+          <div style="position:absolute; right:8%; top:12%; width:80px; height:80px; border-radius:50%; background:radial-gradient(circle, rgba(245,158,11,0.7) 0%, rgba(56,189,248,0.3) 50%, transparent 100%); pointer-events:none; filter:blur(8px);"></div>
+          <div style="position:absolute; left:48%; top:12%; width:70px; height:70px; border-radius:50%; background:radial-gradient(circle, rgba(16,185,129,0.6) 0%, transparent 100%); pointer-events:none; filter:blur(8px);"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         VIEW 14: COORTES (COHORTS)
+         ========================================================= -->
+    <div id="cohorts-section" class="content-view-section" style="display:none; flex-direction:column; gap:20px;">
+      <div class="glass-panel table-panel" style="padding:24px;">
+        <h3 style="font-size:18px; font-weight:700; color:#fff; margin-bottom:14px;">Análise de Coortes de Aquisição</h3>
+        <div class="data-table-container">
+          <table class="umami-table" id="cohorts-table">
+            <thead>
+              <tr><th>Semana de Aquisição</th><th>Novos Usuários</th><th>Retenção Sem. 1</th><th>Retenção Sem. 2</th><th>Retenção Sem. 3</th><th>Retenção Sem. 4</th></tr>
+            </thead>
+            <tbody id="cohorts-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         VIEW 15: CAMPANHAS UTM (UTM)
+         ========================================================= -->
+    <div id="utm-section" class="content-view-section" style="display:none; flex-direction:column; gap:20px;">
+      <div class="glass-panel table-panel" style="padding:24px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+          <div>
+            <h3 style="font-size:18px; font-weight:700; color:#fff;">Desempenho de Campanhas UTM</h3>
+            <span style="font-size:12px; color:var(--text-tertiary);">Rastreamento de origens, mídias e termos de campanhas de marketing</span>
+          </div>
+          <span class="status-badge purple mono">UTM PARAMETERS</span>
+        </div>
+        <div class="data-table-container">
+          <table class="umami-table" id="utm-table">
+            <thead>
+              <tr><th>Source</th><th>Medium</th><th>Campaign</th><th>Visitantes</th><th>Visualizações</th><th>Conversões</th><th>Taxa Conv.</th></tr>
+            </thead>
+            <tbody id="utm-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         VIEW 16: RECEITA & E-COMMERCE (REVENUE)
+         ========================================================= -->
+    <div id="revenue-section" class="content-view-section" style="display:none; flex-direction:column; gap:20px;">
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-header"><span class="metric-label">Receita Bruta Total</span><span class="metric-delta positive">+24.5%</span></div>
+          <div class="metric-body"><span class="metric-value">R$ 1.842.600</span></div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-header"><span class="metric-label">Ticket Médio (AOV)</span><span class="metric-delta positive">+6.8%</span></div>
+          <div class="metric-body"><span class="metric-value">R$ 342,50</span></div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-header"><span class="metric-label">Receita por Usuário (ARPU)</span><span class="metric-delta positive">+12.4%</span></div>
+          <div class="metric-body"><span class="metric-value">R$ 146,80</span></div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-header"><span class="metric-label">Pedidos Concluídos</span><span class="metric-delta positive">+19.2%</span></div>
+          <div class="metric-body"><span class="metric-value">5.380</span></div>
+        </div>
+      </div>
+
+      <div class="glass-panel table-panel" style="padding:24px;">
+        <h4 style="font-size:16px; font-weight:700; color:#fff; margin-bottom:14px;">Transações Recentes Monitoradas</h4>
+        <div class="data-table-container">
+          <table class="umami-table">
+            <thead>
+              <tr><th>Pedido ID</th><th>Cliente</th><th>Plano / Item</th><th>Valor</th><th>Origem</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono">#ORD-9421</td><td>Nexus Enterprise Core</td><td>Assinatura Anual Pro</td><td>R$ 14.800,00</td><td>Google CPC</td><td><span class="status-badge green">Aprovado</span></td></tr>
+              <tr><td class="mono">#ORD-9420</td><td>Cyber Labs Inc</td><td>Addon 10M Eventos</td><td>R$ 2.450,00</td><td>Direto</td><td><span class="status-badge green">Aprovado</span></td></tr>
+              <tr><td class="mono">#ORD-9419</td><td>Hyperion Devs</td><td>Assinatura Mensal</td><td>R$ 490,00</td><td>GitHub</td><td><span class="status-badge green">Aprovado</span></td></tr>
+              <tr><td class="mono">#ORD-9418</td><td>Quantum Ventures</td><td>Enterprise Custom</td><td>R$ 28.500,00</td><td>LinkedIn</td><td><span class="status-badge green">Aprovado</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         VIEW 17: ATRIBUIÇÃO (ATTRIBUTION)
+         ========================================================= -->
+    <div id="attribution-section" class="content-view-section" style="display:none; flex-direction:column; gap:20px;">
+      <div class="glass-panel table-panel" style="padding:24px;">
+        <h3 style="font-size:18px; font-weight:700; color:#fff; margin-bottom:14px;">Modelos de Atribuição de Tráfego</h3>
+        <p style="font-size:13px; color:var(--text-secondary); margin-bottom:20px;">Comparação de peso entre Primeiro Clique (First Touch), Último Clique (Last Touch) e Modelo Linear.</p>
+        <div class="data-table-container">
+          <table class="umami-table" id="attribution-table">
+            <thead>
+              <tr><th>Canal de Aquisição</th><th>Primeiro Clique %</th><th>Último Clique %</th><th>Linear %</th><th>Visitantes</th></tr>
+            </thead>
+            <tbody id="attribution-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         VIEW 18: WEBSITES DIRECTORY VIEW
+         ========================================================= -->
+    <div id="websites-section" class="content-view-section" style="display:none; flex-direction:column; gap:20px;">
       <div style="display:flex; justify-content:space-between; align-items:center;">
         <h2 style="font-family:var(--font-display); font-size:20px; font-weight:700; color:#fff;">Websites Rastreados</h2>
         <span style="font-size:12px; color:var(--text-tertiary);" class="mono">3 INSTÂNCIAS DE DEMONSTRAÇÃO</span>
       </div>
-      <div id="websites-directory-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:16px;">
-        <!-- Injetado dinamicamente -->
+      <div id="websites-directory-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:16px;"></div>
+    </div>
+
+    <!-- =========================================================
+         VIEW 19: LINKS RASTREÁVEIS (LINKS)
+         ========================================================= -->
+    <div id="links-section" class="content-view-section" style="display:none; flex-direction:column; gap:20px;">
+      <div class="glass-panel table-panel" style="padding:24px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+          <div>
+            <h3 style="font-size:18px; font-weight:700; color:#fff;">Links Rastreáveis (URL Shortener & Click Tracking)</h3>
+            <span style="font-size:12px; color:var(--text-tertiary);">Criação de links encurtados com rastreamento anônimo de cliques</span>
+          </div>
+          <button class="table-btn active" id="btn-create-link">+ Novo Link</button>
+        </div>
+        <div class="data-table-container">
+          <table class="umami-table" id="links-table">
+            <thead>
+              <tr><th>Link Encurtado</th><th>URL de Destino</th><th>Total de Cliques</th><th>Cliques Únicos</th><th>Criado em</th></tr>
+            </thead>
+            <tbody id="links-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         VIEW 20: PIXELS (1x1 BEACONS)
+         ========================================================= -->
+    <div id="pixels-section" class="content-view-section" style="display:none; flex-direction:column; gap:20px;">
+      <div class="glass-panel table-panel" style="padding:24px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+          <div>
+            <h3 style="font-size:18px; font-weight:700; color:#fff;">Tracking Pixels (Web Beacons 1x1)</h3>
+            <span style="font-size:12px; color:var(--text-tertiary);">Rastreamento de aberturas de email e impressões em ambientes externos</span>
+          </div>
+          <button class="table-btn active" id="btn-create-pixel">+ Novo Pixel</button>
+        </div>
+        <div class="data-table-container">
+          <table class="umami-table" id="pixels-table">
+            <thead>
+              <tr><th>Nome do Pixel</th><th>Código do Web Beacon</th><th>Disparos</th><th>Aberturas Únicas</th><th>Taxa de Abertura</th></tr>
+            </thead>
+            <tbody id="pixels-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         VIEW 21: BOARDS PERSONALIZADOS (BOARDS)
+         ========================================================= -->
+    <div id="boards-section" class="content-view-section" style="display:none; flex-direction:column; gap:20px;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <h3 style="font-size:20px; font-weight:700; color:#fff;">Dashboards & Relatórios Personalizados</h3>
+          <span style="font-size:12px; color:var(--text-tertiary);">Painéis dinâmicos com widgets customizados por time</span>
+        </div>
+        <button class="table-btn active">+ Criar Board</button>
+      </div>
+      <div id="boards-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(340px, 1fr)); gap:18px;"></div>
+    </div>
+
+    <!-- =========================================================
+         VIEW 22: EQUIPES (TEAMS)
+         ========================================================= -->
+    <div id="teams-section" class="content-view-section" style="display:none; flex-direction:column; gap:20px;">
+      <div class="glass-panel table-panel" style="padding:24px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+          <div>
+            <h3 style="font-size:18px; font-weight:700; color:#fff;">Membros da Equipe & Permissões</h3>
+            <span style="font-size:12px; color:var(--text-tertiary);">Controle de acesso baseado em funções (RBAC) para o workspace</span>
+          </div>
+          <button class="table-btn active" id="btn-invite-team">+ Convidar Membro</button>
+        </div>
+        <div class="data-table-container">
+          <table class="umami-table" id="teams-table">
+            <thead>
+              <tr><th>Membro</th><th>Email</th><th>Função / Cargo</th><th>Status</th><th>Acesso</th></tr>
+            </thead>
+            <tbody id="teams-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         VIEW 23: CONFIGURAÇÕES & API (SETTINGS)
+         ========================================================= -->
+    <div id="settings-section" class="content-view-section" style="display:none; flex-direction:column; gap:20px;">
+      <div class="glass-panel" style="padding:24px;">
+        <h3 style="font-size:18px; font-weight:700; color:#fff; margin-bottom:6px;">Snippet de Rastreamento (Código de Incorporação)</h3>
+        <p style="font-size:12px; color:var(--text-secondary); margin-bottom:14px;">Adicione esta tag no &lt;head&gt; do seu site para iniciar a coleta de métricas sem cookies:</p>
+        <div style="display:flex; align-items:center; gap:12px; background:rgba(0,0,0,0.5); padding:12px 16px; border-radius:8px; border:1px solid rgba(255,255,255,0.08);">
+          <code class="mono" style="font-size:12px; color:#38bdf8; flex:1;" id="tracking-snippet-code">&lt;script defer src="https://umami-demo-omega.vercel.app/script.js" data-website-id="nexus-ai-cloud"&gt;&lt;/script&gt;</code>
+          <button class="table-btn active" id="btn-copy-snippet">Copiar Código</button>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:20px;">
+        <!-- Segurança & 2FA -->
+        <div class="glass-panel" style="padding:24px;">
+          <h4 style="font-size:16px; font-weight:700; color:#fff; margin-bottom:12px;">Segurança & 2FA (TOTP)</h4>
+          <p style="font-size:12px; color:var(--text-secondary); margin-bottom:16px;">Proteção de conta corporativa com chave de autenticação em dois fatores.</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid rgba(255,255,255,0.08); padding-top:14px;">
+            <div>
+              <div style="font-size:13px; font-weight:600; color:#fff;">Autenticação 2FA</div>
+              <div style="font-size:11px; color:#34d399;">Ativado e Protegido</div>
+            </div>
+            <button class="table-btn">Configurar 2FA</button>
+          </div>
+        </div>
+
+        <!-- Chaves de API & MCP -->
+        <div class="glass-panel" style="padding:24px;">
+          <h4 style="font-size:16px; font-weight:700; color:#fff; margin-bottom:12px;">Tokens de API & Model Context Protocol (MCP)</h4>
+          <p style="font-size:12px; color:var(--text-secondary); margin-bottom:16px;">Integração do Umami com agentes inteligentes de IA via MCP Server.</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid rgba(255,255,255,0.08); padding-top:14px;">
+            <div>
+              <div style="font-size:13px; font-weight:600; color:#fff;">Token MCP Ativo</div>
+              <div class="mono" style="font-size:11px; color:var(--text-tertiary);">umami_mcp_live_9f82...</div>
+            </div>
+            <button class="table-btn active">Gerar Token</button>
+          </div>
+        </div>
       </div>
     </div>
 
   </div>
 
   <!-- =========================================================
-       4. MODAL DE INFORMAÇÕES DA DEMO (ZERO EXPOSURE)
+       MODAL 1: REPLAY PLAYER INTERATIVO
+       ========================================================= -->
+  <div class="replay-modal-overlay" id="replay-player-modal">
+    <div class="replay-player-window">
+      <!-- Browser Top Header -->
+      <div class="browser-header">
+        <div class="browser-controls">
+          <span class="browser-dot red" id="close-replay-btn" style="cursor:pointer;" title="Fechar Replay"></span>
+          <span class="browser-dot yellow"></span>
+          <span class="browser-dot green"></span>
+        </div>
+        <div class="browser-url-bar mono">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+          <span id="replay-current-url">https://nexus-ai.dev/pricing</span>
+        </div>
+        <span class="status-badge purple mono" id="replay-id-badge">REPLAY: rep_94a28f</span>
+      </div>
+
+      <!-- Workspace: Canvas simulado + Lateral de eventos -->
+      <div class="replay-workspace">
+        <div class="replay-canvas-area">
+          <div class="simulated-viewport" id="replay-viewport">
+            <!-- Conteúdo simulado do site -->
+            <div style="padding:32px; display:flex; flex-direction:column; gap:20px;">
+              <div style="height:36px; background:rgba(255,255,255,0.08); border-radius:6px; display:flex; align-items:center; padding:0 16px; justify-content:space-between;">
+                <span style="font-weight:700; color:#fff; font-size:13px;">Nexus AI SaaS</span>
+                <span style="font-size:11px; color:#a78bfa;">Sessão Ativa</span>
+              </div>
+              <div style="padding:24px; background:rgba(255,255,255,0.04); border-radius:8px; border:1px solid rgba(255,255,255,0.08);">
+                <h3 style="font-size:20px; color:#fff; margin-bottom:8px;">Planos & Preços Enterprise</h3>
+                <p style="font-size:12px; color:#aaa; margin-bottom:16px;">Infraestrutura dedicada de telemetria e agentes autônomos.</p>
+                <div style="display:flex; gap:16px;">
+                  <button class="table-btn active" id="simulated-pricing-cta" style="padding:10px 20px;">Assinar Plano Pro (R$ 490/mês)</button>
+                  <button class="table-btn" style="padding:10px 20px;">Falar com Especialista</button>
+                </div>
+              </div>
+            </div>
+            <!-- Cursor Animado -->
+            <div class="simulated-cursor" id="replay-mouse-cursor" style="left:50%; top:50%;"></div>
+          </div>
+        </div>
+
+        <div class="replay-side-panel">
+          <div class="replay-timeline-header mono">EVENTOS SÍNCRONOS DA SESSÃO</div>
+          <div class="replay-events-log" id="replay-events-log"></div>
+        </div>
+      </div>
+
+      <!-- Controls Bar -->
+      <div class="replay-controls-bar">
+        <button class="replay-play-btn" id="replay-toggle-play-btn" title="Reproduzir / Pausar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" id="replay-play-icon"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+        </button>
+        <span class="mono" style="font-size:12px; color:#fff; margin-left:12px;" id="replay-timer-display">00:00 / 02:18</span>
+        <div class="replay-scrubber-track" id="replay-scrubber">
+          <div class="replay-scrubber-fill" id="replay-scrubber-fill"></div>
+        </div>
+        <button class="table-btn" id="replay-speed-toggle" style="margin-left:8px;">1x Velocidade</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: DETALHES DA SESSÃO DO USUÁRIO
+       ========================================================= -->
+  <div class="modal-overlay" id="session-detail-modal">
+    <div class="modal-card" style="max-width:680px;">
+      <button class="modal-close" id="close-session-modal-btn">✕</button>
+      <div style="display:flex; align-items:center; gap:12px; margin-bottom:16px;">
+        <div style="width:40px; height:40px; border-radius:50%; background:#a78bfa; display:flex; align-items:center; justify-content:center; font-weight:700; color:#000;" id="session-modal-avatar">U</div>
+        <div>
+          <h3 style="font-size:18px; font-weight:700; color:#fff;" id="session-modal-title">Detalhes da Sessão</h3>
+          <span style="font-size:11px; color:var(--text-tertiary);" class="mono" id="session-modal-id">ID: ses_8172901a</span>
+        </div>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; padding:14px; background:rgba(255,255,255,0.03); border-radius:8px; border:1px solid rgba(255,255,255,0.08); margin-bottom:18px;">
+        <div><div style="font-size:10px; color:var(--text-tertiary);">Geolocalização</div><div style="font-size:12px; font-weight:600; color:#fff;" id="session-modal-geo">🇧🇷 São Paulo, Brasil</div></div>
+        <div><div style="font-size:10px; color:var(--text-tertiary);">Plataforma & SO</div><div style="font-size:12px; font-weight:600; color:#fff;" id="session-modal-platform">macOS · Chrome 132</div></div>
+        <div><div style="font-size:10px; color:var(--text-tertiary);">Duração Total</div><div style="font-size:12px; font-weight:600; color:#34d399;" class="mono" id="session-modal-duration">4m 12s</div></div>
+      </div>
+      <h4 style="font-size:13px; font-weight:700; color:#fff; margin-bottom:12px;">Linha do Tempo de Atividades</h4>
+      <div style="display:flex; flex-direction:column; gap:10px; max-height:260px; overflow-y:auto;" id="session-modal-timeline"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 3: INFORMAÇÕES DA DEMO (PORTFOLIO SHOWCASE)
        ========================================================= -->
   <div class="modal-overlay" id="demo-info-modal">
     <div class="modal-card">
