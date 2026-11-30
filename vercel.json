@@ -1,14 +1,39 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "installCommand": "npx --yes pnpm@12.3.4 install --frozen-lockfile",
-  "build": {
-    "env": {
-      "SKIP_DB_CHECK": "1",
-      "DATABASE_URL": "postgresql://postgres:password@localhost:5432/umami"
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/((?!css/|js/|images/|sw\\.js|favicon\\.ico|.*\\..*).*)",
+      "destination": "/index.html"
     }
-  },
-  "env": {
-    "SKIP_DB_CHECK": "1",
-    "DATABASE_URL": "postgresql://postgres:password@localhost:5432/umami"
-  }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    },
+    {
+      "source": "/(.*\\.(?:js|css))",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    }
+  ]
 }
