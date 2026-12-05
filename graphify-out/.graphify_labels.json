@@ -12,7 +12,7 @@
   "10": ".z",
   "11": "ke",
   "12": "tn",
-  "13": "j",
+  "13": ".frustumIntersectsMesh",
   "14": "V",
   "15": ".intersectMeshes",
   "16": "le",
@@ -26,7 +26,6 @@
   "25": "vt",
   "26": "vercel.json",
   "28": "oe",
-  "29": ".multiply",
   "30": "ue",
   "31": "ji"
 }

@@ -12,6 +12,7 @@ export const SHADER_PRESETS = [
   { id: 'plasmawave', name: 'Plasma Wave', badge: 'Fluido' },
   { id: 'siderays', name: 'Side Rays', badge: 'Cinemático' },
   { id: 'softaurora', name: 'Soft Aurora', badge: 'Nébula' },
+  { id: 'aurora', name: 'Aurora Boreal', badge: 'Atmosfera' },
   { id: 'ferrofluid', name: 'Ferrofluid', badge: 'Interativo' },
   { id: 'ghostfibers', name: 'Ghost Fibers', badge: 'Filamentos' },
   { id: 'webthreads', name: 'Web Threads', badge: 'Rede' },
@@ -26,6 +27,21 @@ export const SHADER_PRESETS = [
   { id: 'antigravity', name: 'Antigravity Flow', badge: 'Gravidade Zero' },
   { id: 'floatinglines', name: 'Floating Lines', badge: 'Minimal' },
   { id: 'silk', name: 'Cyber Silk', badge: 'Tecido' },
+  { id: 'plasma', name: 'Plasma Core', badge: 'Energia' },
+  { id: 'liquidether', name: 'Liquid Ether', badge: 'Fluido' },
+  { id: 'liquidchrome', name: 'Liquid Chrome', badge: 'Metálico' },
+  { id: 'orb', name: 'Quantum Orb', badge: 'Esfera' },
+  { id: 'prism', name: 'Glass Prism', badge: 'Óptica' },
+  { id: 'prismaticburst', name: 'Prismatic Burst', badge: 'Refração' },
+  { id: 'lightning', name: 'Tesla Lightning', badge: 'Descarga' },
+  { id: 'radar', name: 'Telemetry Radar', badge: 'Scanner' },
+  { id: 'ripplegrid', name: 'Ripple Grid', badge: 'Matriz' },
+  { id: 'pixelblast', name: 'Pixel Blast', badge: 'Digital' },
+  { id: 'magicrings', name: 'Magic Rings', badge: 'Orbital' },
+  { id: 'gridscan', name: 'Grid Scan', badge: 'Cyber' },
+  { id: 'linewaves', name: 'Line Waves', badge: 'Ondas' },
+  { id: 'acidsquares', name: 'Acid Squares', badge: 'Geométrico' },
+  { id: 'galaxybits', name: 'Galaxy Bits', badge: 'Cosmos' },
 ];
 
 // Mock Single E-Commerce Website Dataset (Showcase Demo)
@@ -148,6 +164,8 @@ export class UmamiDemoApp {
     this.currentTimeRange = '7d';
     this.currentEntity = 'websites';
     this.currentView = 'overview';
+    const savedShader = localStorage.getItem('mcp_os_shader');
+    this.activeShader = SHADER_PRESETS.some(p => p.id === savedShader) ? savedShader : 'strands';
     this.isReplayPlaying = false;
     this.replayProgress = 0;
     this.replayInterval = null;
@@ -165,6 +183,8 @@ export class UmamiDemoApp {
     document.body.classList.add('revealed', 'visible');
 
     this.setupBootSequence();
+    this.setupShaderEngine();
+    this.startShader(this.activeShader);
     this.setupNavigation();
     this.setupEntitySwitcher();
     this.setupWebsiteSwitcher();
@@ -241,6 +261,77 @@ export class UmamiDemoApp {
         setTimeout(dismissSplash, 400);
       }
     }, 180);
+  }
+
+  // =========================================================
+  // 1B. SHADER ENGINE (34 WEBGL SHADERS)
+  // =========================================================
+  setupShaderEngine() {
+    const triggerBtn = document.getElementById('shader-switcher-btn');
+    const dropdown = document.getElementById('shader-dropdown');
+    const currentName = document.getElementById('current-shader-name');
+
+    if (!triggerBtn || !dropdown) return;
+
+    dropdown.innerHTML = '';
+    SHADER_PRESETS.forEach(preset => {
+      const opt = document.createElement('div');
+      opt.className = `shader-opt ${preset.id === this.activeShader ? 'selected' : ''}`;
+      opt.dataset.shaderId = preset.id;
+      opt.innerHTML = `
+        <span style="display:flex; align-items:center; gap:8px;">
+          <span style="width:6px; height:6px; border-radius:50%; background:#38bdf8;"></span>
+          ${preset.name}
+        </span>
+        <span class="shader-badge">${preset.badge}</span>
+      `;
+      opt.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.switchShader(preset.id);
+        dropdown.classList.remove('active');
+      });
+      dropdown.appendChild(opt);
+    });
+
+    const activePreset = SHADER_PRESETS.find(p => p.id === this.activeShader) || SHADER_PRESETS[0];
+    if (currentName) currentName.textContent = activePreset.name;
+
+    triggerBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      dropdown.classList.toggle('active');
+    });
+
+    document.addEventListener('click', () => {
+      dropdown.classList.remove('active');
+    });
+  }
+
+  switchShader(shaderId) {
+    this.activeShader = shaderId;
+    localStorage.setItem('mcp_os_shader', shaderId);
+
+    const currentName = document.getElementById('current-shader-name');
+    const activePreset = SHADER_PRESETS.find(p => p.id === shaderId) || SHADER_PRESETS[0];
+    if (currentName) currentName.textContent = activePreset.name;
+
+    const opts = document.querySelectorAll('.shader-opt');
+    opts.forEach(opt => {
+      opt.classList.toggle('selected', opt.dataset.shaderId === activePreset.id);
+    });
+
+    this.startShader(shaderId);
+  }
+
+  startShader(shaderId) {
+    if (typeof window !== 'undefined' && typeof window.renderWebGLBackground === 'function') {
+      window.renderWebGLBackground(shaderId);
+    } else if (typeof window !== 'undefined') {
+      setTimeout(() => {
+        if (typeof window.renderWebGLBackground === 'function') {
+          window.renderWebGLBackground(shaderId);
+        }
+      }, 150);
+    }
   }
 
   // =========================================================

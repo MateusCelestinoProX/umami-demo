@@ -1,16 +1,16 @@
-# Graph Report - umami-demo  (2026-11-30)
+# Graph Report - umami-demo  (2026-12-05)
 
 ## Corpus Check
-- 5 files · ~57,052 words
+- 5 files · ~57,408 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 685 nodes · 1371 edges · 30 communities (23 shown, 7 thin omitted)
+- 688 nodes · 1378 edges · 29 communities (22 shown, 7 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 33 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `159b672e`
+- Built from commit: `1968ee8c`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -28,7 +28,7 @@
 - .z
 - ke
 - tn
-- j
+- .frustumIntersectsMesh
 - V
 - .intersectMeshes
 - le
@@ -42,13 +42,12 @@
 - vt
 - vercel.json
 - oe
-- .multiply
 - ue
 - ji
 
 ## God Nodes (most connected - your core abstractions)
 1. `_` - 208 edges
-2. `UmamiDemoApp` - 48 edges
+2. `UmamiDemoApp` - 51 edges
 3. `requestAnimationFrame()` - 42 edges
 4. `U` - 35 edges
 5. `V` - 33 edges
@@ -65,15 +64,15 @@
   js/ogl.js → js/ogl.js  _Bridges community 1 → community 11_
 - `sr()` --calls--> `_`  [EXTRACTED]
   js/ogl.js → js/ogl.js  _Bridges community 1 → community 17_
-- `R()` --calls--> `_`  [EXTRACTED]
-  js/ogl.js → js/ogl.js  _Bridges community 1 → community 13_
 - `zs` --calls--> `le()`  [EXTRACTED]
   js/ogl.js → js/ogl.js  _Bridges community 16 → community 24_
+- `Rt()` --calls--> `Ds()`  [EXTRACTED]
+  js/ogl.js → js/ogl.js  _Bridges community 1 → community 9_
 
 ## Import Cycles
 - None detected.
 
-## Communities (30 total, 7 thin omitted)
+## Communities (29 total, 7 thin omitted)
 
 ### Community 0 - "webgl-backgrounds.js"
 Cohesion: 0.06
@@ -84,68 +83,64 @@ Cohesion: 0.04
 Nodes (41): _, ae(), at, bs(), ce(), dt, Ei, Et (+33 more)
 
 ### Community 2 - "q"
-Cohesion: 0.07
-Nodes (11): As(), br, p(), gr, K, kr, nr, q (+3 more)
+Cohesion: 0.09
+Nodes (7): As(), en, gr, q, sn, Vr(), ze
 
 ### Community 3 - "U"
 Cohesion: 0.05
-Nodes (16): ai(), ci(), di(), gi(), hi(), ii(), li(), mi() (+8 more)
+Nodes (17): ai(), ci(), di(), _e(), gi(), hi(), ii(), li() (+9 more)
 
 ### Community 4 - "ar"
-Cohesion: 0.09
-Nodes (7): ar, dr(), kt(), mr, pr(), Ut(), yr
+Cohesion: 0.08
+Nodes (8): ar, dr(), kt(), mr, Ot, pr(), Ut(), yr
 
 ### Community 5 - "zt"
-Cohesion: 0.11
-Nodes (11): be(), gt, Ie(), Ne(), nn(), or, rn, l() (+3 more)
+Cohesion: 0.12
+Nodes (10): be(), gt, Ie(), Ne(), or, rn, l(), h() (+2 more)
 
 ### Community 6 - "UmamiDemoApp"
 Cohesion: 0.09
 Nodes (3): MOCK_WEBSITES, SHADER_PRESETS, UmamiDemoApp
 
 ### Community 7 - "ks"
-Cohesion: 0.10
-Nodes (3): ge(), ks, me()
+Cohesion: 0.06
+Nodes (8): br, ge(), K, kr, ks, me(), nr, zr
 
 ### Community 8 - "pt"
-Cohesion: 0.07
-Nodes (10): bi(), en, _i(), pt, Se(), Si(), sn, Ti() (+2 more)
+Cohesion: 0.08
+Nodes (9): bi(), _i(), pn, pt, Se(), Si(), Ti(), vi() (+1 more)
 
 ### Community 9 - "W"
-Cohesion: 0.07
-Nodes (10): Ds(), Fs(), it, on, pn, rr, St, un (+2 more)
+Cohesion: 0.06
+Nodes (11): cs, Ds(), Fs(), is, it, on, rr, St (+3 more)
 
 ### Community 10 - ".z"
-Cohesion: 0.06
-Nodes (7): cs, Gs(), Hs(), is, qs(), Xs(), Ys()
+Cohesion: 0.08
+Nodes (4): Gs(), Hs(), qs(), Xs()
 
 ### Community 11 - "ke"
-Cohesion: 0.15
+Cohesion: 0.17
 Nodes (4): er, ke, we(), xe()
 
 ### Community 12 - "tn"
-Cohesion: 0.15
-Nodes (6): fr(), A(), E(), m(), ns(), tn
-
-### Community 13 - "j"
-Cohesion: 0.33
-Nodes (4): v(), j(), tr, R()
+Cohesion: 0.14
+Nodes (7): fr(), A(), E(), m(), p(), ns(), tn
 
 ### Community 14 - "V"
-Cohesion: 0.09
+Cohesion: 0.11
 Nodes (3): De(), qi(), V
 
 ### Community 15 - ".intersectMeshes"
-Cohesion: 0.18
+Cohesion: 0.16
 Nodes (3): cr, Ee(), ki()
 
 ### Community 17 - "sr"
-Cohesion: 0.21
-Nodes (7): sr(), C(), et(), L(), N(), tt(), xs()
+Cohesion: 0.16
+Nodes (9): nn(), sr(), C(), et(), L(), N(), tt(), xs() (+1 more)
 
 ### Community 21 - ".copy"
-Cohesion: 0.15
-Nodes (4): he(), Ot, ri(), ye()
+Cohesion: 0.13
+Nodes (7): v(), he(), ri(), j(), tr, R(), ye()
 
 ### Community 22 - "Umami Analytics // Portfolio Demo Edition"
 Cohesion: 0.22
@@ -175,10 +170,10 @@ Nodes (5): cleanUrls, headers, rewrites, $schema, trailingSlash
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `_` connect `_` to `webgl-backgrounds.js`, `q`, `U`, `ar`, `zt`, `ks`, `pt`, `W`, `.z`, `ke`, `tn`, `j`, `V`, `.intersectMeshes`, `le`, `sr`, `.addAttribute`, `.sub`, `.copy`, `ct`, `zs`, `vt`, `oe`, `.multiply`, `ue`, `ji`?**
-  _High betweenness centrality (0.669) - this node is a cross-community bridge._
-- **Why does `V` connect `V` to `webgl-backgrounds.js`, `_`, `zt`, `.z`, `.intersectMeshes`, `sr`, `.sub`, `.copy`, `ji`?**
-  _High betweenness centrality (0.062) - this node is a cross-community bridge._
+- **Why does `_` connect `_` to `webgl-backgrounds.js`, `q`, `U`, `ar`, `zt`, `ks`, `pt`, `W`, `.z`, `ke`, `tn`, `.frustumIntersectsMesh`, `V`, `.intersectMeshes`, `le`, `sr`, `.addAttribute`, `.sub`, `.copy`, `ct`, `zs`, `vt`, `oe`, `ue`, `ji`?**
+  _High betweenness centrality (0.663) - this node is a cross-community bridge._
+- **Why does `V` connect `V` to `webgl-backgrounds.js`, `_`, `ar`, `zt`, `W`, `.frustumIntersectsMesh`, `.intersectMeshes`, `sr`, `.sub`, `.copy`, `ji`?**
+  _High betweenness centrality (0.061) - this node is a cross-community bridge._
 - **Why does `ks` connect `ks` to `webgl-backgrounds.js`, `_`, `q`?**
   _High betweenness centrality (0.057) - this node is a cross-community bridge._
 - **What connects `SHADER_PRESETS`, `MOCK_WEBSITES`, `fe` to the rest of the system?**
@@ -188,4 +183,4 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `_` be split into smaller, more focused modules?**
   _Cohesion score 0.041742286751361164 - nodes in this community are weakly interconnected._
 - **Should `q` be split into smaller, more focused modules?**
-  _Cohesion score 0.06951219512195123 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.09425287356321839 - nodes in this community are weakly interconnected._
