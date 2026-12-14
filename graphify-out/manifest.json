@@ -1,8 +1,8 @@
 {
   "js/app.js": {
-    "mtime": 1797210992.6010673,
-    "seen": 1797211001.0992389,
-    "ast_hash": "c09db3377607e8f7a5411ed669a21171",
+    "mtime": 1797266473.0552168,
+    "seen": 1797266743.513948,
+    "ast_hash": "9d0f749476fb62fca57343acd77e0759",
     "semantic_hash": ""
   },
   "js/ogl.js": {
@@ -12,9 +12,9 @@
     "semantic_hash": ""
   },
   "js/webgl-backgrounds.js": {
-    "mtime": 1796512686.761494,
-    "seen": 1796512687.950441,
-    "ast_hash": "cb630c4c159c18decfc9c7e55a9160c2",
+    "mtime": 1797266473.0867746,
+    "seen": 1797266743.513974,
+    "ast_hash": "e11f269746e3eecd481d67a20a7d5407",
     "semantic_hash": ""
   },
   "vercel.json": {
@@ -30,9 +30,9 @@
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1796512686.7590516,
-    "seen": 1796512687.950443,
-    "ast_hash": "7059961776a9881c874f9d166e885a4a",
+    "mtime": 1797266473.0238266,
+    "seen": 1797266743.5139892,
+    "ast_hash": "a5292493ae46cc7e3b9a97954b110e78",
     "semantic_hash": ""
   },
   "images/apple-touch-icon.png": {
@@ -57,6 +57,12 @@
     "mtime": 1796512686.7588494,
     "seen": 1796512687.950447,
     "ast_hash": "cddd4dd8e787ccc9975cad266f85b44d",
+    "semantic_hash": ""
+  },
+  "js/vendor/three.min.js": {
+    "mtime": 1797266415.2204843,
+    "seen": 1797266743.513969,
+    "ast_hash": "eb8549863a97355411c3259a3f93b8e1",
     "semantic_hash": ""
   }
 }

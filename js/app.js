@@ -168,6 +168,7 @@ export class UmamiDemoApp {
     const savedShader = localStorage.getItem('mcp_os_shader');
     this.activeShader = SHADER_PRESETS.some(p => p.id === savedShader) ? savedShader : 'auto';
     this.shaderCycleInterval = null;
+    this.shaderCycleQueue = [];
     this.shaderCycleIndex = 0;
     this.isReplayPlaying = false;
     this.replayProgress = 0;
@@ -350,10 +351,28 @@ export class UmamiDemoApp {
 
     if (shaderId === 'auto') {
       const cycleList = SHADER_PRESETS.filter(p => p.id !== 'auto');
+      const shuffleQueue = (list, lastPlayedId = null) => {
+        const arr = list.slice();
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        if (lastPlayedId && arr.length > 1 && arr[0].id === lastPlayedId) {
+          const swapIdx = 1 + Math.floor(Math.random() * (arr.length - 1));
+          [arr[0], arr[swapIdx]] = [arr[swapIdx], arr[0]];
+        }
+        return arr;
+      };
+      this.shaderCycleQueue = shuffleQueue(cycleList);
+      this.shaderCycleIndex = 0;
       const renderNext = () => {
         if (this.activeShader !== 'auto' || cycleList.length === 0) return;
-        const preset = cycleList[this.shaderCycleIndex % cycleList.length];
-        this.shaderCycleIndex = (this.shaderCycleIndex + 1) % cycleList.length;
+        const preset = this.shaderCycleQueue[this.shaderCycleIndex];
+        this.shaderCycleIndex++;
+        if (this.shaderCycleIndex >= this.shaderCycleQueue.length) {
+          this.shaderCycleQueue = shuffleQueue(cycleList, preset.id);
+          this.shaderCycleIndex = 0;
+        }
         this.renderSingleShader(preset.id);
       };
       this.shaderCycleInterval = setInterval(renderNext, 3000);
