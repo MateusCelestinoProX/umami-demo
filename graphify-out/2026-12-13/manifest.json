@@ -1,0 +1,62 @@
+{
+  "js/app.js": {
+    "mtime": 1796512825.9859087,
+    "seen": 1796512838.219618,
+    "ast_hash": "92c065ba45e94b914efbf85adaf657d3",
+    "semantic_hash": ""
+  },
+  "js/ogl.js": {
+    "mtime": 1796512686.7608624,
+    "seen": 1796512687.950439,
+    "ast_hash": "2053a58c70590e81b8c60af3390458db",
+    "semantic_hash": ""
+  },
+  "js/webgl-backgrounds.js": {
+    "mtime": 1796512686.761494,
+    "seen": 1796512687.950441,
+    "ast_hash": "cb630c4c159c18decfc9c7e55a9160c2",
+    "semantic_hash": ""
+  },
+  "vercel.json": {
+    "mtime": 1796512686.7622437,
+    "seen": 1796512687.950442,
+    "ast_hash": "1d7be4cce5790ef75cd04c2a7d281534",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1796512686.7496052,
+    "seen": 1796512687.950443,
+    "ast_hash": "d4bc012c9ea3cfb3af4d926a235fbff9",
+    "semantic_hash": ""
+  },
+  "index.html": {
+    "mtime": 1796512686.7590516,
+    "seen": 1796512687.950443,
+    "ast_hash": "7059961776a9881c874f9d166e885a4a",
+    "semantic_hash": ""
+  },
+  "images/apple-touch-icon.png": {
+    "mtime": 1796512686.7584257,
+    "seen": 1796512687.950444,
+    "ast_hash": "e37c5648772908075d8342e678640d6e",
+    "semantic_hash": ""
+  },
+  "images/favicon-16x16.png": {
+    "mtime": 1796512686.758497,
+    "seen": 1796512687.9504452,
+    "ast_hash": "e580819e046348b45939a99cb99f3650",
+    "semantic_hash": ""
+  },
+  "images/favicon-32x32.png": {
+    "mtime": 1796512686.7585683,
+    "seen": 1796512687.9504461,
+    "ast_hash": "21d91cd2403289543ff1588973a782d9",
+    "semantic_hash": ""
+  },
+  "images/safari-pinned-tab.svg": {
+    "mtime": 1796512686.7588494,
+    "seen": 1796512687.950447,
+    "ast_hash": "cddd4dd8e787ccc9975cad266f85b44d",
+    "semantic_hash": ""
+  }
+}

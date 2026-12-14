@@ -8,6 +8,7 @@
 
 // Preset de Shaders WebGL (GPU Accelerated)
 export const SHADER_PRESETS = [
+  { id: 'auto', name: 'Modo Contínuo (3s)', badge: 'Auto 3s' },
   { id: 'strands', name: 'Strands Luminosos', badge: 'Energia' },
   { id: 'plasmawave', name: 'Plasma Wave', badge: 'Fluido' },
   { id: 'siderays', name: 'Side Rays', badge: 'Cinemático' },
@@ -165,7 +166,9 @@ export class UmamiDemoApp {
     this.currentEntity = 'websites';
     this.currentView = 'overview';
     const savedShader = localStorage.getItem('mcp_os_shader');
-    this.activeShader = SHADER_PRESETS.some(p => p.id === savedShader) ? savedShader : 'strands';
+    this.activeShader = SHADER_PRESETS.some(p => p.id === savedShader) ? savedShader : 'auto';
+    this.shaderCycleInterval = null;
+    this.shaderCycleIndex = 0;
     this.isReplayPlaying = false;
     this.replayProgress = 0;
     this.replayInterval = null;
@@ -322,7 +325,7 @@ export class UmamiDemoApp {
     this.startShader(shaderId);
   }
 
-  startShader(shaderId) {
+  renderSingleShader(shaderId) {
     if (typeof window !== 'undefined' && typeof window.renderWebGLBackground === 'function') {
       window.renderWebGLBackground(shaderId);
     } else if (typeof window !== 'undefined') {
@@ -332,6 +335,28 @@ export class UmamiDemoApp {
         }
       }, 150);
     }
+  }
+
+  startShader(shaderId) {
+    if (this.shaderCycleInterval) {
+      clearInterval(this.shaderCycleInterval);
+      this.shaderCycleInterval = null;
+    }
+
+    if (shaderId === 'auto') {
+      const cycleList = SHADER_PRESETS.filter(p => p.id !== 'auto');
+      const renderNext = () => {
+        if (this.activeShader !== 'auto' || cycleList.length === 0) return;
+        const preset = cycleList[this.shaderCycleIndex % cycleList.length];
+        this.shaderCycleIndex = (this.shaderCycleIndex + 1) % cycleList.length;
+        this.renderSingleShader(preset.id);
+      };
+      renderNext();
+      this.shaderCycleInterval = setInterval(renderNext, 3000);
+      return;
+    }
+
+    this.renderSingleShader(shaderId);
   }
 
   // =========================================================
