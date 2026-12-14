@@ -326,14 +326,19 @@ export class UmamiDemoApp {
   }
 
   renderSingleShader(shaderId) {
-    if (typeof window !== 'undefined' && typeof window.renderWebGLBackground === 'function') {
-      window.renderWebGLBackground(shaderId);
-    } else if (typeof window !== 'undefined') {
-      setTimeout(() => {
+    const safeRender = () => {
+      try {
         if (typeof window.renderWebGLBackground === 'function') {
           window.renderWebGLBackground(shaderId);
         }
-      }, 150);
+      } catch (err) {
+        console.warn('WebGL shader render skipped:', err);
+      }
+    };
+    if (typeof window !== 'undefined' && typeof window.renderWebGLBackground === 'function') {
+      safeRender();
+    } else if (typeof window !== 'undefined') {
+      setTimeout(safeRender, 150);
     }
   }
 
@@ -351,8 +356,8 @@ export class UmamiDemoApp {
         this.shaderCycleIndex = (this.shaderCycleIndex + 1) % cycleList.length;
         this.renderSingleShader(preset.id);
       };
-      renderNext();
       this.shaderCycleInterval = setInterval(renderNext, 3000);
+      renderNext();
       return;
     }
 
