@@ -366,6 +366,7 @@ export class UmamiDemoApp {
       this.shaderCycleQueue = shuffleQueue(cycleList);
       this.shaderCycleIndex = 0;
       const renderNext = () => {
+        if (typeof document !== 'undefined' && document.hidden) return;
         if (this.activeShader !== 'auto' || cycleList.length === 0) return;
         const preset = this.shaderCycleQueue[this.shaderCycleIndex];
         this.shaderCycleIndex++;
